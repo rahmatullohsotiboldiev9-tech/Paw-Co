@@ -85,7 +85,7 @@ class OrderService {
                 {
                     $lookup: {
 
-                        from: this.orderItemModel.collection.name,
+                        from: "orderItems",
                         localField: "_id",
                         foreignField: "orderId",
                         as: "orderItems",
