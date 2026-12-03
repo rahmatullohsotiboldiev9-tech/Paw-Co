@@ -13,9 +13,9 @@ class MemberService {
     }
 
     /**SPA   */
-    public async getRestaurant(): Promise<Member> {
+    public async getShop(): Promise<Member> {
         const result = await this.memberModel
-            .findOne({ memberType: MemberType.RESTAURANT })
+            .findOne({ memberType: MemberType.SHOP })
             .exec();
         if (!result) throw new Errors(HttpCode.NOT_FOUND, Message.NO_DATA_FOUND);
 
@@ -128,7 +128,7 @@ class MemberService {
             )
             .exec();
 
-        return result as unknown as Member | null;
+        return result as unknown as Member;
     }
 
 
@@ -138,7 +138,7 @@ class MemberService {
 
     public async processSignup(input: MemberInput): Promise<Member> {
         const exist = await this.memberModel
-            .findOne({ memberType: MemberType.RESTAURANT })
+            .findOne({ memberType: MemberType.SHOP })
             .exec();
         if (exist) throw new Errors(HttpCode.BAD_REQUEST, Message.CREATE_FAILED);
 

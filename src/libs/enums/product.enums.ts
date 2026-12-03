@@ -1,16 +1,20 @@
 export enum ProductSize {
     SMALL = "SMALL",
-    NORMAL = "NORMAL",
+    MEDIUM = "MEDIUM",
     LARGE = "LARGE",
     SET = "SET",
 }
 
 export enum ProductVolume {
-    HALF = 0.5,
+    SMALL = 0.5,
     ONE = 1,
-    ONE_POINT_TWO = 1.2,
-    ONE_POINT_FIVE = 1.5,
     TWO = 2,
+    FIVE = 5,
+    TEN = 10,
+}
+export enum ProductUnit {
+    KG = "KG",
+    L = "L",
 }
 
 export enum ProductStatus {
@@ -20,9 +24,13 @@ export enum ProductStatus {
 }
 
 export enum ProductCollection {
-    DISH = "DISH",
-    SALAD = "SALAD",
-    DESSERT = "DESSERT",
-    DRINK = "DRINK",
+    FOOD = "FOOD",
+    TREATS = "TREATS",
+    TOYS = "TOYS",
+    ACCESSORIES = "ACCESSORIES",
+    GROOMING = "GROOMING",
+    HEALTH = "HEALTH",
+    BEDDING = "BEDDING",
     OTHER = "OTHER",
+    SUPPLIES = "SUPPLIES",
 }

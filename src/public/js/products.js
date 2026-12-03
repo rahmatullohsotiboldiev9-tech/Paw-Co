@@ -86,3 +86,39 @@ function previewFileHandler(input, order) {
         }
     }
 }
+// Rates are per 1 USD. PLACEHOLDERS: replace with current rates.
+const RATES = { USD: 1, KRW: 1400, UZS: 12500 };
+
+function formatCurrency(usd, currency) {
+    const digits = currency === "USD" ? 2 : 0;
+    return new Intl.NumberFormat("en-US", {
+        style: "currency",
+        currency,
+        minimumFractionDigits: digits,
+        maximumFractionDigits: digits,
+    }).format(usd * RATES[currency]);
+}
+
+function formatAllPrices(usd) {
+    return [
+        formatCurrency(usd, "USD"),
+        formatCurrency(usd, "KRW"),
+        formatCurrency(usd, "UZS"),
+    ].join(" · ");
+}
+
+$(function () {
+    // 1) Product list: fill every price cell
+    $(".price-multi").each(function () {
+        const usd = Number($(this).data("usd"));
+        $(this).text(Number.isNaN(usd) ? "" : formatAllPrices(usd));
+    });
+
+    // 2) Create form: live preview while typing
+    $(".product-price").on("input", function () {
+        const usd = parseFloat($(this).val());
+        $(".price-preview").text(
+            Number.isNaN(usd) || usd < 0 ? "" : formatAllPrices(usd),
+        );
+    });
+});

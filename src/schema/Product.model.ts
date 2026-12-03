@@ -39,7 +39,7 @@ const productSchema = new Schema<Product>(
         productSize: {
             type: String,
             enum: ProductSize,
-            default: ProductSize.NORMAL,
+            default: ProductSize.MEDIUM,
         },
 
         productVolume: {

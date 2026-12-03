@@ -1,4 +1,15 @@
+/*
+  Users page stylesheet. Layout is unchanged; colours now match the products page
+  and the home page (sky blue background, navy text, honey accent).
+  Replace the whole of your users.css with this file.
+  Keep home-theme.css linked AFTER it: it colours the owner menu and members table.
+*/
+
 .users-container {
+  --honey: #f0c85a;
+  --ink: #1b2a4e;
+  --sans: "GT Walsheim Pro", sans-serif;
+
   position: relative;
   width: auto;
   height: auto;
@@ -7,27 +18,29 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  background: linear-gradient(-45deg, #110303bf, #e37813, #011c1aba, #968383);
+  background:
+    radial-gradient(circle at 100% 0%, #efe7c8 0%, rgba(239, 231, 200, 0) 38%),
+    linear-gradient(135deg, #eaf5fd 0%, #dcebf7 55%, #cfe3f2 100%);
 }
 
 .users-container a {
   text-decoration: none;
-  color: #000000;
+  color: var(--ink);
 }
 
 .users-container .nav-item a {
-  color: #e3c08d;
+  color: var(--ink);
 }
 
 .users-container .nav-item a.disabled {
-  color: #898071;
+  color: #8a97ad;
 }
 
 .users-container .navigation-menu {
   position: absolute;
   z-index: 10000;
   top: 1%;
-  color: #efefee;
+  color: var(--ink);
   font-size: 40px;
   font-family: monospace;
 }
@@ -79,7 +92,7 @@
   font-weight: 400;
   font-size: 30px;
   line-height: 25px;
-  color: #ffffff;
+  color: var(--ink);
 }
 
 .users-container select:focus {
@@ -87,24 +100,31 @@
   width: auto;
 }
 
-.users-container .spec-select {
+/* :not(.member-status) keeps this from overriding the status pill in the members table */
+.users-container .spec-select:not(.member-status) {
   position: relative;
   padding: 0px 7px;
   /*width: 100%;*/
   height: 27px;
   background: #ffffff;
-  border: 1px solid #dddddd;
+  border: 1px solid #d5e0ec;
   border-radius: 8px;
-  font-family: "GT Walsheim Pro";
+  font-family: var(--sans);
   font-style: normal;
   font-weight: 400;
   font-size: 15px;
   line-height: 26px;
-  color: #4f547b;
+  color: var(--ink);
 }
 
+/* Scoped now: the old rule also centred every table on the site */
 .users-container table td,
-table th {
+.users-container table th {
   text-align: center;
   vertical-align: middle;
+}
+
+.users-container table thead th {
+  background: #f2f7fb;
+  color: var(--ink);
 }

@@ -1,4 +1,14 @@
+/*
+  Signup page stylesheet. Layout is unchanged; colours now match the home page
+  (sky blue background, navy text and buttons).
+  Replace the whole of your signup.css with this file.
+*/
+
 .signup-container {
+  --ink: #1b2a4e;
+  --slate: #4a5a78;
+  --line: #d5e0ec;
+
   position: relative;
   width: 100%;
   height: 100%;
@@ -6,7 +16,8 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+  /* Sky blue drifting to a warm cream, same family as the home page */
+  background: linear-gradient(-45deg, #eaf5fd, #efe7c8, #dcebf7, #cfe3f2);
   animation: gradient 15s ease infinite;
   -webkit-animation: gradient 15s ease infinite;
   background-size: 200% 200%;
@@ -14,7 +25,7 @@
 
 .signup-container a {
   text-decoration: none;
-  color: black;
+  color: var(--ink);
 }
 
 .signup-container .signup-frame {
@@ -25,6 +36,7 @@
   flex-direction: column;
   border-radius: 10px;
   background: #ffffff;
+  box-shadow: 0 12px 32px rgba(27, 42, 78, 0.12);
   padding: 25px;
 }
 
@@ -52,6 +64,7 @@
   font-weight: 400;
   font-size: 16px;
   line-height: 18px;
+  color: var(--ink);
 }
 
 .signup-container .sign-up-frame input {
@@ -60,9 +73,20 @@
   padding-left: 20px;
   width: 100%;
   height: 55px;
-  background: #f6f5f5;
-  border: 1px solid #dddddd;
+  background: #f6f9fc;
+  border: 1px solid var(--line);
   border-radius: 8px;
+  color: var(--ink);
+}
+
+.signup-container .sign-up-frame input::placeholder {
+  color: #8a97ad;
+  opacity: 1;
+}
+
+.signup-container .sign-up-frame input:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
 }
 
 .signup-container .media-frame {
@@ -93,7 +117,7 @@
   justify-content: center;
   align-items: center;
   background: #ffffff;
-  box-shadow: 0px 6px 15px rgba(64, 79, 104, 0.05);
+  box-shadow: 0px 6px 15px rgba(27, 42, 78, 0.12);
   border-radius: 8px;
 }
 
@@ -112,7 +136,7 @@
   font-weight: 500;
   font-size: 16px;
   line-height: 18px;
-  color: #140342;
+  color: var(--ink);
 }
 
 .signup-container .file-box input[type="file"] {
@@ -134,7 +158,7 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  background: #6a7a99;
+  background: var(--ink);
   border-radius: 0px 8px 8px 0px;
   font-family: "GT Walsheim Pro";
   font-style: normal;
@@ -142,6 +166,12 @@
   font-size: 15px;
   line-height: 26px;
   color: #ffffff;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.signup-container .file-box label:hover {
+  background: #2c4079;
 }
 
 .signup-container .file-box .upload-name {
@@ -151,8 +181,9 @@
   height: 55px;
   display: flex;
   background: #ffffff;
-  border: 1px solid #dddddd;
+  border: 1px solid var(--line);
   border-radius: 8px 0px 0px 8px;
+  color: var(--ink);
 }
 
 .signup-container .thumbnail-desc {
@@ -162,7 +193,22 @@
   font-weight: 400;
   font-size: 15px;
   line-height: 26px;
-  color: #4f547b;
+  color: var(--slate);
+}
+
+/* Assumes Bootstrap's btn-primary class on the sign-up button */
+.signup-container .btn-primary {
+  background-color: var(--ink);
+  border-color: var(--ink);
+  color: #fff;
+  border-radius: 999px;
+}
+
+.signup-container .btn-primary:hover,
+.signup-container .btn-primary:focus {
+  background-color: #2c4079;
+  border-color: #2c4079;
+  color: #fff;
 }
 
 /* Background animation */
@@ -170,9 +216,11 @@
   0% {
     background-position: 0% 50%;
   }
+
   50% {
     background-position: 100% 50%;
   }
+
   100% {
     background-position: 0% 50%;
   }
@@ -182,10 +230,19 @@
   0% {
     background-position: 0% 50%;
   }
+
   50% {
     background-position: 100% 50%;
   }
+
   100% {
     background-position: 0% 50%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .signup-container {
+    animation: none;
+    -webkit-animation: none;
   }
 }

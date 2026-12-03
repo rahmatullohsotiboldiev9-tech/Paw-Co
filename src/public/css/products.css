@@ -1,42 +1,56 @@
+/*
+  Products page stylesheet. Layout is unchanged; colours now match the home page
+  (sky blue background, navy text, honey accent, navy pill buttons).
+  Replace the whole of your products.css with this file.
+  Keep home-theme.css linked AFTER it: it still colours the owner menu and members table.
+*/
+
 .products-container {
+  --honey: #f0c85a;
+  --honey-soft: #f6d98a;
+  --oat: #ffffff;
+  --ink: #1b2a4e;
+  --serif: "Source Serif Pro", serif;
+  --sans: "GT Walsheim Pro", sans-serif;
+
   position: relative;
   width: auto;
-  height: auto;
   min-height: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
-  background: linear-gradient(-45deg, #110303bf, #e37813, #011c1aba, #968383);
+  background:
+    radial-gradient(circle at 100% 0%, #efe7c8 0%, rgba(239, 231, 200, 0) 38%),
+    linear-gradient(135deg, #eaf5fd 0%, #dcebf7 55%, #cfe3f2 100%);
 }
 
 .products-container a {
   text-decoration: none;
-  color: #000000;
+  color: var(--ink);
 }
 
 .products-container .nav-item a {
-  color: #e3c08d;
+  color: var(--ink);
 }
 
 .products-container .nav-item a.disabled {
-  color: #898071;
+  color: #8a97ad;
 }
 
 .products-container .navigation-menu {
   position: absolute;
   z-index: 10000;
   top: 1%;
-  color: #efefee;
+  color: var(--ink);
   font-size: 40px;
   font-family: monospace;
 }
 
+/* ---------- Page layout ---------- */
 .products-container .restaurant-menu-frame {
   position: relative;
   padding-bottom: 80px;
   width: 100%;
-  height: auto;
-
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -46,7 +60,7 @@
   position: relative;
   margin-top: 100px;
   width: 1320px;
-  height: auto;
+  max-width: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -55,7 +69,6 @@
 .products-container .board .dishes-table {
   position: relative;
   width: 100%;
-  height: auto;
   margin-top: 30px;
   display: flex;
   flex-direction: column;
@@ -66,124 +79,46 @@
   position: relative;
   margin-top: 20px;
   width: 100%;
-  height: auto;
-
-
   flex-direction: column;
   align-items: center;
 }
 
+
+
+/* ---------- Text ---------- */
 .products-container .new-dish-txt {
-  font-family: "Source Serif Pro";
-  font-style: normal;
-  font-weight: 400;
+  font-family: var(--serif);
   font-size: 30px;
   line-height: 25px;
-  color: #ffffff;
+  color: var(--ink);
 }
 
+.products-container .long-input label,
+.products-container .half-input label,
+.products-container .img-frame label {
+  font-family: var(--serif);
+  font-size: 16px;
+  line-height: 25px;
+  color: var(--ink);
+}
+
+.products-container .img-frame label {
+  margin-top: 30px;
+}
+
+/* ---------- Form fields (one shared look) ---------- */
 .products-container .long-input {
   position: relative;
   margin-top: 25px;
   width: 100%;
-  height: auto;
   display: flex;
   flex-direction: column;
-}
-
-.products-container .long-input label {
-  font-family: "Source Serif Pro";
-  font-style: normal;
-  font-weight: 400;
-  font-size: 16px;
-  line-height: 25px;
-  color: #ffffff;
-}
-
-.products-container .long-input input {
-  position: relative;
-  margin-top: 10px;
-  padding-left: 20px;
-  width: 100%;
-  height: 54px;
-  border: none;
-  background: #f7f7f7;
-  box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
-  border-radius: 5px;
-  font-family: "GT Walsheim Pro";
-  font-style: normal;
-  font-weight: 400;
-  font-size: 15px;
-  line-height: 26px;
-  color: #4f547b;
-}
-
-.products-container .long-input textarea {
-  position: relative;
-  margin-top: 10px;
-  padding: 20px;
-  width: 100%;
-  height: 200px;
-  border: none;
-  background: #f7f7f7;
-  box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
-  border-radius: 5px;
-  font-family: "GT Walsheim Pro";
-  font-style: normal;
-  font-weight: 400;
-  font-size: 15px;
-  line-height: 26px;
-  color: #4f547b;
-}
-
-.products-container .half-input select {
-  position: relative;
-  margin-top: 10px;
-  padding: 0px 20px;
-  width: 100%;
-  height: 55px;
-  display: flex;
-  border: none;
-  background: #f7f7f7;
-  box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
-  border-radius: 5px;
-  font-family: "GT Walsheim Pro";
-  font-style: normal;
-  font-weight: 400;
-  font-size: 15px;
-  line-height: 26px;
-  color: #4f547b;
-}
-
-.products-container select:focus {
-  min-width: 100%;
-  width: auto;
-}
-
-.products-container .long-input select {
-  position: relative;
-  margin-top: 10px;
-  padding: 0px 20px;
-  width: 100%;
-  height: 55px;
-  display: flex;
-  border: none;
-  background: #f7f7f7;
-  box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
-  border-radius: 5px;
-  font-family: "GT Walsheim Pro";
-  font-style: normal;
-  font-weight: 400;
-  font-size: 15px;
-  line-height: 26px;
-  color: #4f547b;
 }
 
 .products-container .dish-container .half-input-frame {
   position: relative;
   margin-top: 25px;
   width: 100%;
-  height: auto;
   display: flex;
   flex-direction: row;
   justify-content: space-between;
@@ -192,30 +127,69 @@
 .products-container .half-input-frame .half-input {
   position: relative;
   width: 49%;
-  height: auto;
   display: flex;
   flex-direction: column;
 }
 
-.products-container .half-input label {
-  font-family: "Source Serif Pro";
-  font-style: normal;
-  font-weight: 400;
-  font-size: 16px;
-  line-height: 25px;
-  color: #ffffff;
-}
-
-.products-container .half-input input {
+.products-container .long-input input,
+.products-container .long-input textarea,
+.products-container .long-input select,
+.products-container .half-input input,
+.products-container .half-input select {
   position: relative;
   margin-top: 10px;
-  padding-left: 20px;
   width: 100%;
-  height: 54px;
   border: none;
-  background: #f7f7f7;
-  box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
   border-radius: 5px;
+  background: var(--oat);
+  box-shadow: 0 0 0 1px rgba(27, 42, 78, 0.14), 0 2px 6px rgba(27, 42, 78, 0.08);
+  font-family: var(--sans);
+  font-size: 15px;
+  line-height: 26px;
+  color: var(--ink);
+}
+
+.products-container .long-input input,
+.products-container .half-input input {
+  padding-left: 20px;
+  height: 54px;
+}
+
+.products-container .long-input textarea {
+  padding: 20px;
+  height: 200px;
+}
+
+.products-container .long-input select,
+.products-container .half-input select {
+  padding: 0 20px;
+  height: 55px;
+  display: flex;
+}
+
+.products-container select:focus {
+  min-width: 100%;
+  width: auto;
+}
+
+.products-container ::placeholder {
+  color: #8a97ad;
+  opacity: 1;
+}
+
+.products-container input:focus-visible,
+.products-container textarea:focus-visible,
+.products-container select:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+/* ---------- Image upload ---------- */
+.products-container .img-frame {
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
 }
 
 .products-container .media-frame {
@@ -244,39 +218,25 @@
   width: 100%;
   height: 100%;
   display: block;
+  object-fit: contain;
   border-radius: 10px;
 }
 
-.products-container .img-frame {
-  position: relative;
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-}
-
-.products-container .img-frame label {
-  margin-top: 30px;
-  font-family: "Source Serif Pro";
-  font-style: normal;
-  font-weight: 400;
-  font-size: 16px;
-  line-height: 25px;
-  color: #ffffff;
-}
-
+/* The real file input sits invisibly over the whole box */
 .products-container #file {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
   opacity: 0;
   border: none;
   border-radius: 10px;
   background: grey;
-  position: absolute;
-  left: 0px;
-  width: 100%;
-  top: 0px;
-  height: 100%;
   cursor: pointer;
 }
 
+/* ---------- Buttons ---------- */
 .products-container .operation-buttons {
   margin-top: 20px;
   display: flex;
@@ -285,27 +245,61 @@
   align-items: center;
 }
 
-.products-container .spec-select {
-  position: relative;
-  padding: 0px 7px;
-  height: 27px;
-  background: #ffffff;
-  border: 1px solid #dddddd;
-  border-radius: 8px;
-  font-family: "GT Walsheim Pro";
-  font-style: normal;
-  font-weight: 400;
-  font-size: 15px;
-  line-height: 26px;
-  color: #4f547b;
+/* Assumes Bootstrap's btn-primary / btn-danger classes */
+.products-container .btn-primary {
+  background-color: var(--ink);
+  border-color: var(--ink);
+  color: #fff;
+  border-radius: 999px;
 }
 
+.products-container .btn-primary:hover,
+.products-container .btn-primary:focus {
+  background-color: #2c4079;
+  border-color: #2c4079;
+  color: #fff;
+}
+
+.products-container .btn-danger {
+  background-color: #fff;
+  border: 1px solid #b3403a;
+  color: #b3403a;
+  border-radius: 999px;
+}
+
+.products-container .btn-danger:hover {
+  background-color: #b3403a;
+  border-color: #b3403a;
+  color: #fff;
+}
+
+/* ---------- Tables and small selects ---------- */
+.products-container .spec-select:not(.member-status) {
+  position: relative;
+  padding: 0 7px;
+  height: 27px;
+  background: var(--oat);
+  border: 1px solid #d5e0ec;
+  border-radius: 8px;
+  font-family: var(--sans);
+  font-size: 15px;
+  line-height: 26px;
+  color: var(--ink);
+}
+
+/* Scoped now: the old rule also centred every table on the site */
 .products-container table td,
-table th {
+.products-container table th {
   text-align: center;
   vertical-align: middle;
 }
 
+.products-container table thead th {
+  background: #f2f7fb;
+  color: var(--ink);
+}
+
+/* ---------- Toggle switch ---------- */
 .products-container .switch {
   position: relative;
   display: inline-block;
@@ -321,13 +315,9 @@ table th {
 
 .products-container .slider {
   position: absolute;
+  inset: 0;
   cursor: pointer;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background-color: #ccc;
-  -webkit-transition: 0.4s;
+  background-color: #ccd6e3;
   transition: 0.4s;
 }
 
@@ -338,22 +328,19 @@ table th {
   width: 14px;
   left: 6px;
   bottom: 3.5px;
-  background-color: white;
-  -webkit-transition: 0.4s;
+  background-color: #fff;
   transition: 0.4s;
 }
 
 .products-container input:checked+.slider {
-  background-color: #2196f3;
+  background-color: var(--honey);
 }
 
 .products-container input:focus+.slider {
-  box-shadow: 0 0 1px #2196f3;
+  box-shadow: 0 0 1px var(--honey);
 }
 
 .products-container input:checked+.slider:before {
-  -webkit-transform: translateX(26px);
-  -ms-transform: translateX(26px);
   transform: translateX(26px);
 }
 

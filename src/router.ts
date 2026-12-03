@@ -7,7 +7,7 @@ import orderController from "./controllers/order.controller";
 
 /** Member **/
 
-router.get("/member/restaurant", memberController.getRestaurant);
+router.get("/member/restaurant", memberController.getShop);
 router.post("/member/login", memberController.login);
 router.post("/member/signup", memberController.signup);
 router.post(

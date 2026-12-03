@@ -1,46 +1,56 @@
 /* ==========================================================================
-   Home page (/admin)
+   Pet shop home page (/admin)
 
    1. Page and design tokens
    2. Navigation
-   3. Sphere
+   3. Hero (headline, buttons, pet photo)
    4. User preferences (reduced motion, forced colors)
 
    Written with native CSS nesting, one level deep under .home-container.
+
+   Optional rounded heading font. Add this to the <head> if you want it;
+   the page falls back to the system's rounded font without it:
+   <link rel="stylesheet"
+         href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap">
    ========================================================================== */
 
 /* 1. Page and design tokens ------------------------------------------------ */
 
 .home-container {
   /* Color */
-  --color-midnight: #06121a;
-  --color-deep: #0a1f2b;
-  --color-petrol: #0d3b44;
-  --color-lagoon: #17555d;
-  --color-saffron: #f4b942;
-  --color-saffron-soft: #ffd98a;
-  --color-mist: #eaf1ef;
-  --color-ink: #1b1305;
+  --color-sky: #eaf6fd;
+  --color-sky-mid: #d3ebf8;
+  --color-sky-deep: #b7ddf1;
+  --color-navy: #14284b;
+  --color-sun: #ffc93c;
+  --color-sun-soft: #ffe08a;
+  --color-coral: #ff7a66;
+  --color-leaf: #2f8f6b;
+  --color-white: #fff;
 
   /* Surfaces and lines */
-  --surface-glass: rgb(255 255 255 / 0.06);
-  --surface-hover: rgb(255 255 255 / 0.1);
-  --surface-current: rgb(255 255 255 / 0.12);
-  --line-glass: rgb(255 255 255 / 0.14);
-  --text-dim: rgb(234 241 239 / 0.4);
+  --surface-glass: rgb(255 255 255 / 0.78);
+  --surface-hover: rgb(20 40 75 / 0.07);
+  --surface-current: rgb(255 201 60 / 0.55);
+  --line-glass: rgb(20 40 75 / 0.14);
+  --text-dim: rgb(20 40 75 / 0.45);
+
+  /* Type */
+  --font-display: "Fredoka", ui-rounded, "Hiragino Maru Gothic ProN", "Nunito",
+    system-ui, sans-serif;
+  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 
   /* Space and shape */
   --space-2xs: 0.25rem;
   --radius-pill: 999px;
+  --radius-pebble: 58% 42% 55% 45% / 50% 56% 44% 50%;
 
   /* Motion */
   --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
   --duration-fast: 160ms;
 
-  /* Sphere (the JS scales the sphere to fit its frame) */
-  --sphere-frame: min(775px, 92vw);
-  --sphere-base: min(580px, 70vw);
-  --sphere-stroke: rgb(150 215 210 / 0.25);
+  /* Photo placeholder: a faint paw print shown until a picture loads */
+  --paw-placeholder: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill='%2314284b' fill-opacity='.16'%3E%3Cellipse cx='50' cy='64' rx='20' ry='16'/%3E%3Ccircle cx='26' cy='42' r='8'/%3E%3Ccircle cx='42' cy='30' r='8'/%3E%3Ccircle cx='58' cy='30' r='8'/%3E%3Ccircle cx='74' cy='42' r='8'/%3E%3C/g%3E%3C/svg%3E");
 
   position: relative;
   isolation: isolate;
@@ -51,16 +61,16 @@
   min-height: 100vh;
   min-height: 100dvh;
   overflow: clip;
-  color: var(--color-mist);
-  color-scheme: dark;
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--color-navy);
+  color-scheme: light;
+  font-family: var(--font-body);
   -webkit-font-smoothing: antialiased;
-  background: linear-gradient(160deg,
-      var(--color-midnight),
-      var(--color-deep) 55%,
-      var(--color-petrol));
+  background: linear-gradient(170deg,
+      var(--color-sky),
+      var(--color-sky-mid) 60%,
+      var(--color-sky-deep));
 
-  /* Slow drifting light. Only transform animates, so it stays on the GPU. */
+  /* Slow drifting sunlight. Only transform animates, so it stays on the GPU. */
   &::before {
     content: "";
     position: absolute;
@@ -68,11 +78,11 @@
     z-index: -1;
     pointer-events: none;
     background:
-      radial-gradient(40% 35% at 78% 72%,
-        rgb(244 185 66 / 0.14),
+      radial-gradient(40% 35% at 80% 25%,
+        rgb(255 201 60 / 0.35),
         transparent 70%),
-      radial-gradient(45% 40% at 18% 20%,
-        rgb(23 85 93 / 0.55),
+      radial-gradient(45% 40% at 15% 80%,
+        rgb(255 255 255 / 0.7),
         transparent 70%);
     animation: home-drift 40s ease-in-out infinite alternate;
     will-change: transform;
@@ -105,15 +115,15 @@
     margin-block-start: clamp(1rem, 3vw, 1.75rem);
     padding: var(--space-2xs);
     font-size: 1rem;
-    font-weight: 500;
+    font-weight: 600;
     line-height: 1.2;
     letter-spacing: 0.01em;
     background: var(--surface-glass);
     border: 1px solid var(--line-glass);
     border-radius: var(--radius-pill);
     box-shadow:
-      inset 0 1px 0 rgb(255 255 255 / 0.08),
-      0 12px 32px rgb(0 0 0 / 0.28);
+      inset 0 1px 0 rgb(255 255 255 / 0.8),
+      0 10px 28px rgb(20 40 75 / 0.12);
     -webkit-backdrop-filter: blur(14px) saturate(140%);
     backdrop-filter: blur(14px) saturate(140%);
   }
@@ -135,7 +145,7 @@
   .nav-item a {
     display: block;
     padding: 0.55em 1.2em;
-    color: var(--color-mist);
+    color: var(--color-navy);
     border-radius: var(--radius-pill);
     transition:
       background-color var(--duration-fast) var(--ease-out),
@@ -144,7 +154,7 @@
   }
 
   .nav-item a:focus-visible {
-    outline: 2px solid var(--color-saffron);
+    outline: 2px solid var(--color-navy);
     outline-offset: 2px;
     box-shadow: none;
     /* replaces Bootstrap's blue focus ring */
@@ -165,9 +175,8 @@
 
   /* The one primary action: Log in */
   .nav-item a.nav-cta {
-    color: var(--color-ink);
-    font-weight: 600;
-    background-color: var(--color-saffron);
+    color: var(--color-white);
+    background-color: var(--color-navy);
   }
 
   @media (hover: hover) {
@@ -176,7 +185,7 @@
     }
 
     .nav-item a.nav-cta:hover {
-      background-color: var(--color-saffron-soft);
+      background-color: #22407a;
     }
   }
 
@@ -188,62 +197,143 @@
   }
 }
 
-/* 3. Sphere ---------------------------------------------------------------- */
+/* 3. Hero ------------------------------------------------------------------ */
 
 .home-container {
-  .animation-frame {
-    position: relative;
-    display: flex;
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(1.5rem, 5vw, 3rem);
     align-items: center;
-    justify-content: center;
-    max-width: 100%;
-    margin-block-start: clamp(1.5rem, 5vw, 3.5rem);
+    width: min(1100px, 100% - 2rem);
+    margin-block: clamp(1.5rem, 5vw, 3.5rem) clamp(2rem, 6vw, 4rem);
   }
 
-  .animation-wrapper {
-    position: relative;
+  .hero-title {
+    max-width: 16ch;
+    margin: 0 0 1rem;
+    font-family: var(--font-display);
+    font-size: clamp(2.25rem, 6vw, 4rem);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+
+  .hero-lede {
+    max-width: 46ch;
+    margin: 0 0 1.75rem;
+    font-size: clamp(1rem, 1.6vw, 1.175rem);
+    line-height: 1.55;
+    color: rgb(20 40 75 / 0.82);
+  }
+
+  .hero-actions {
     display: flex;
-    align-items: center;
-    justify-content: center;
-    width: var(--sphere-frame);
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .btn {
+    display: inline-block;
+    padding: 0.8em 1.6em;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.2;
+    border: 2px solid var(--color-navy);
+    border-radius: var(--radius-pill);
+    transition:
+      background-color var(--duration-fast) var(--ease-out),
+      transform var(--duration-fast) var(--ease-out);
+  }
+
+  .btn:focus-visible {
+    outline: 3px solid var(--color-navy);
+    outline-offset: 3px;
+  }
+
+  .btn:active {
+    transform: scale(0.97);
+  }
+
+  .btn-primary {
+    color: var(--color-white);
+    background-color: var(--color-navy);
+  }
+
+  .btn-secondary {
+    color: var(--color-navy);
+    background-color: transparent;
+  }
+
+  @media (hover: hover) {
+    .btn-primary:hover {
+      background-color: #22407a;
+    }
+
+    .btn-secondary:hover {
+      background-color: rgb(255 255 255 / 0.7);
+    }
+  }
+
+  /* The pet picture: the one memorable element on the page */
+  .hero-photo {
+    position: relative;
+    width: min(520px, 100%);
     aspect-ratio: 1;
+    justify-self: center;
+    margin: 0;
   }
 
-  /* Saffron glow behind the sphere */
-  .animation-wrapper::before {
+  /* Sunshine-yellow shape peeking out behind the photo */
+  .hero-photo::before {
     content: "";
     position: absolute;
-    inset: 8%;
-    border-radius: 50%;
-    pointer-events: none;
-    background: radial-gradient(closest-side,
-        rgb(244 185 66 / 0.32),
-        rgb(244 185 66 / 0.08) 55%,
-        transparent);
+    inset: 0;
+    background: var(--color-sun);
+    border-radius: var(--radius-pebble);
+    transform: translate(5%, 5%) rotate(-6deg);
   }
 
-  .sphere-animation {
+  .hero-photo img {
     position: relative;
-    width: var(--sphere-base);
-    aspect-ratio: 1;
-  }
-
-  .sphere {
     display: block;
     width: 100%;
     height: 100%;
+    object-fit: cover;
+    background: var(--color-sky-deep) var(--paw-placeholder) center / 40% no-repeat;
+    border: 6px solid var(--color-white);
+    border-radius: var(--radius-pebble);
+    box-shadow: 0 18px 40px rgb(20 40 75 / 0.22);
   }
 
-  .sphere path {
-    fill: url(#sphereGradient);
-    stroke: var(--sphere-stroke);
-    stroke-width: 1px;
-    backface-visibility: hidden;
+  /* Small label on the photo, e.g. opening hours */
+  .photo-badge {
+    position: absolute;
+    inset-block-end: 6%;
+    inset-inline-start: -2%;
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+    padding: 0.55em 1.1em;
+    font-size: 0.95rem;
+    font-weight: 600;
+    background: var(--color-white);
+    border-radius: var(--radius-pill);
+    box-shadow: 0 8px 20px rgb(20 40 75 / 0.18);
   }
 
-  @media (min-width: 500px) {
-    .sphere path {
-      stroke-width: 0.4px;
+  .photo-badge::before {
+    content: "";
+    width: 0.6em;
+    height: 0.6em;
+    background: var(--color-leaf);
+    border-radius: 50%;
+  }
+
+  @media (min-width: 860px) {
+    .hero {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
     }
   }
 }
@@ -255,7 +345,8 @@
     animation: none;
   }
 
-  .home-container .nav-item a {
+  .home-container .nav-item a,
+  .home-container .btn {
     transition: none;
   }
 }
@@ -265,7 +356,71 @@
     border-color: CanvasText;
   }
 
-  .home-container .nav-item a.nav-cta {
+  .home-container .nav-item a.nav-cta,
+  .home-container .btn-primary {
     border: 1px solid ButtonText;
   }
+
+  .home-container .hero-photo img {
+    border-color: CanvasText;
+  }
+}
+
+/*
+  Gentle bouncing hero photo.
+  Replace .hero-visual with the class of the element that wraps BOTH the round photo
+  and the yellow shape behind it, so they bounce together.
+*/
+
+.hero-visual {
+  --bounce: -22px;
+  /* how high it jumps */
+  transform-origin: 50% 100%;
+  /* squash from the bottom when it lands */
+  animation: hero-bounce 2.4s infinite;
+  will-change: transform;
+}
+
+/* Pause while the pointer is over it */
+.hero-visual:hover {
+  animation-play-state: paused;
+}
+
+@keyframes hero-bounce {
+
+  /* up: fast then slowing */
+  0% {
+    transform: translateY(0) scale(1, 1);
+    animation-timing-function: cubic-bezier(0.2, 0.7, 0.4, 1);
+  }
+
+  /* down: slow then speeding up */
+  45% {
+    transform: translateY(var(--bounce)) scale(1, 1);
+    animation-timing-function: cubic-bezier(0.6, 0, 0.8, 0.4);
+  }
+
+  /* landing, with a tiny squash, then a short rest */
+  88% {
+    transform: translateY(0) scale(1, 1);
+  }
+
+  93% {
+    transform: translateY(0) scale(1.02, 0.97);
+  }
+
+  100% {
+    transform: translateY(0) scale(1, 1);
+  }
+}
+
+.hero-photo {
+  --bounce: -22px;
+  transform-origin: 50% 100%;
+  animation: hero-bounce 2.4s infinite;
+  will-change: transform;
+}
+
+.hero-photo:hover {
+  animation-play-state: paused;
 }

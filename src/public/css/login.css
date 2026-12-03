@@ -1,4 +1,14 @@
+/*
+  Login page stylesheet. Layout is unchanged; colours now match the signup page
+  and the home page (sky blue background, navy text and button).
+  Replace the whole of your login.css with this file.
+*/
+
 .login-container {
+  --ink: #1b2a4e;
+  --slate: #4a5a78;
+  --line: #d5e0ec;
+
   position: relative;
   width: 100%;
   height: 100%;
@@ -6,7 +16,8 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+  /* Sky blue drifting to a warm cream, same as the signup page */
+  background: linear-gradient(-45deg, #eaf5fd, #efe7c8, #dcebf7, #cfe3f2);
   animation: gradient 15s ease infinite;
   -webkit-animation: gradient 15s ease infinite;
   background-size: 200% 200%;
@@ -14,7 +25,7 @@
 
 .login-container a {
   text-decoration: none;
-  color: black;
+  color: var(--ink);
 }
 
 .login-container .login-frame {
@@ -25,6 +36,7 @@
   flex-direction: column;
   border-radius: 10px;
   background: #ffffff;
+  box-shadow: 0 12px 32px rgba(27, 42, 78, 0.12);
   padding: 25px;
 }
 
@@ -42,6 +54,7 @@
   font-weight: 700;
   font-size: 30px;
   line-height: 34px;
+  color: var(--ink);
 }
 
 .login-container .login-top p {
@@ -51,6 +64,7 @@
   font-weight: 400;
   font-size: 15px;
   line-height: 26px;
+  color: var(--slate);
 }
 
 .login-container .login-top div {
@@ -59,6 +73,7 @@
   font-weight: 400;
   font-size: 15px;
   line-height: 26px;
+  color: var(--slate);
 }
 
 .login-container .login-frame .login-input-frame {
@@ -85,6 +100,7 @@
   font-weight: 400;
   font-size: 16px;
   line-height: 18px;
+  color: var(--ink);
 }
 
 .login-container .login-input-container input {
@@ -93,9 +109,20 @@
   padding-left: 20px;
   width: 100%;
   height: 55px;
-  background: #f6f5f5;
-  border: 1px solid #dddddd;
+  background: #f6f9fc;
+  border: 1px solid var(--line);
   border-radius: 8px;
+  color: var(--ink);
+}
+
+.login-container .login-input-container input::placeholder {
+  color: #8a97ad;
+  opacity: 1;
+}
+
+.login-container .login-input-container input:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
 }
 
 .login-container .login-frame .login-btn {
@@ -106,8 +133,8 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  background: #33a0ff;
-  border-radius: 10px;
+  background: var(--ink);
+  border-radius: 999px;
   font-family: "Nunito";
   font-style: normal;
   font-weight: 800;
@@ -115,6 +142,18 @@
   line-height: 33px;
   letter-spacing: -0.02em;
   color: #ffffff;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.login-container .login-frame .login-btn:hover,
+.login-container .login-frame .login-btn:focus-visible {
+  background: #2c4079;
+}
+
+.login-container .login-frame .login-btn:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
 }
 
 /* Background animation */
@@ -122,9 +161,11 @@
   0% {
     background-position: 0% 50%;
   }
+
   50% {
     background-position: 100% 50%;
   }
+
   100% {
     background-position: 0% 50%;
   }
@@ -134,10 +175,23 @@
   0% {
     background-position: 0% 50%;
   }
+
   50% {
     background-position: 100% 50%;
   }
+
   100% {
     background-position: 0% 50%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .login-container {
+    animation: none;
+    -webkit-animation: none;
+  }
+
+  .login-container .login-frame .login-btn {
+    transition: none;
   }
 }
