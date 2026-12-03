@@ -1,15 +1,14 @@
 {
-  "name": "burak",
+  "name": "paw-and-co",
   "version": "1.0.0",
-  "description": "This is burak project backend",
+  "description": "Paw & Co. - pet care and pet shop website backend",
   "main": "src/server.ts",
-  "author": "MIT",
+  "author": "Rakhmatillo",
   "license": "ISC",
   "scripts": {
     "start": "ts-node src/server.ts",
     "start:dev": "nodemon --exec ts-node src/server.ts",
     "build": "tsc",
-    "train": "nodemon src/train.ts",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "dependencies": {
@@ -23,8 +22,8 @@
     "express-session": "^1.17.3",
     "jsonwebtoken": "^8.5.1",
     "moment": "^2.31.0",
-    "mongodb": "^4.17.2",
     "mongoose": "^6.2.9",
+    "mongodb": "^4.17.2",
     "morgan": "^1.10.0",
     "multer": "^1.4.5-lts.1",
     "uuid": "^8.3.2"
@@ -39,6 +38,7 @@
     "@types/jsonwebtoken": "^9.0.10",
     "@types/morgan": "^1.9.10",
     "@types/multer": "^2.3.0",
+    "@types/node": "^20.0.0",
     "@types/uuid": "^10.0.0",
     "nodemon": "^3.0.2",
     "ts-node": "^10.9.1",
