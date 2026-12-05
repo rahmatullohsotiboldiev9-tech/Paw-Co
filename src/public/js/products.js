@@ -1,10 +1,13 @@
 console.log("Products frontend javascript file");
 
 
+const VOLUME_COLLECTION = "SUPPLIES";
+
 $(function () {
-    $(".product-collection").on("change", () => {
-        const selectedValue = $(".product-collection").val();
-        if (selectedValue === "DRINK") {
+    // Switch between the size and volume dropdowns
+    $(".product-collection").on("change", function () {
+        const selectedValue = $(this).val();
+        if (selectedValue === VOLUME_COLLECTION) {
             $("#product-collection").hide();
             $("#product-volume").show();
         } else {
@@ -12,38 +15,57 @@ $(function () {
             $("#product-collection").show();
         }
     });
+
+    // New Product: only SHOW the form (the form starts hidden via inline style)
+    $("#process-btn").on("click", function () {
+        $(".dish-container").slideDown(500);
+        $("#process-btn").css("display", "none");
+    });
+
+    // Cancel: hide the form and bring the button back
+    $("#cancel-btn").on("click", function () {
+        $(".dish-container").slideUp(200);
+        $("#process-btn").css("display", "flex");
+    });
+
+    // Update product status from the table
+    $(".new-product-status").on("change", async function (e) {
+        const id = e.target.id;
+        const productStatus = $(`#${id}.new-product-status`).val();
+
+        try {
+            const response = await axios.post(`/admin/product/${id}`, {
+                productStatus: productStatus,
+            });
+            console.log("response:", response);
+            const result = response.data;
+            if (result.data) {
+                console.log("Product updated!");
+                $(".new-product-status").blur();
+            } else alert("Product update failed!");
+        } catch (err) {
+            console.log(err);
+            alert("Product update failed!");
+        }
+    });
+
+    // Price conversion
+    // 1) Product list: fill every price cell
+    $(".price-multi").each(function () {
+        const usd = Number($(this).data("usd"));
+        $(this).text(Number.isNaN(usd) ? "" : formatAllPrices(usd));
+    });
+
+    // 2) Create form: live preview while typing
+    $(".product-price").on("input", function () {
+        const usd = parseFloat($(this).val());
+        $(".price-preview").text(
+            Number.isNaN(usd) || usd < 0 ? "" : formatAllPrices(usd),
+        );
+    });
 });
 
-$("#process-btn").on("click", () => {
-    $(".dish-container").slideToggle(500);
-    $("#process-btn").css("display", "none");
-});
-
-$("#cancel-btn").on("click", () => {
-    $(".dish-container").slideToggle(100);
-    $("#process-btn").css("display", "flex");
-});
-
-$(".new-product-status").on("change", async function (e) {
-    const id = e.target.id;
-    const productStatus = $(`#${id}.new-product-status`).val();
-
-
-    try {
-        const response = await axios.post(`/admin/product/${id}`, { productStatus: productStatus })
-        console.log("response:", response);
-        const result = response.data;
-        if (result.data) {
-            console.log("Product updated!");
-            $(".new-product-status").blur();
-        } else alert("Product update failed!");
-    } catch (err) {
-        console.log(err);
-        alert("Product update failed!");
-    }
-});
-
-
+// Called from the form: onsubmit="return validateForm()"
 function validateForm() {
     const productName = $(".product-name").val();
     const productPrice = $(".product-price").val();
@@ -62,30 +84,28 @@ function validateForm() {
     ) {
         alert("Please insert all details!");
         return false;
-    } else return true;
-}
-function previewFileHandler(input, order) {
-    const imgClassName = input.className;
-    console.log("input:", input);
-    console.log("imgClassName:", imgClassName);
-    console.log("input:", input);
-
-    const file = $(`.${imgClassName}`).get(0).files[0];
-    const fileType = file["type"];
-    const validImageType = ["image/jpg", "image/jpeg", "image/png"];
-
-    if (!validImageType.includes(fileType)) {
-        alert("Please insert only jpeg, jpg and png!");
-    } else {
-        if (file) {
-            const reader = new FileReader();
-            reader.onload = function () {
-                $(`#image-section-${order}`).attr("src", reader.result);
-            };
-            reader.readAsDataURL(file);
-        }
     }
+    return true;
 }
+
+function previewFileHandler(input, order) {
+    const file = input.files[0];
+    if (!file) return; // user cancelled the file dialog
+
+    const validImageType = ["image/jpg", "image/jpeg", "image/png"];
+    if (!validImageType.includes(file.type)) {
+        alert("Please insert only jpeg, jpg and png!");
+        input.value = "";
+        return;
+    }
+
+    const reader = new FileReader();
+    reader.onload = function () {
+        $(`#image-section-${order}`).attr("src", reader.result);
+    };
+    reader.readAsDataURL(file);
+}
+
 // Rates are per 1 USD. PLACEHOLDERS: replace with current rates.
 const RATES = { USD: 1, KRW: 1400, UZS: 12500 };
 
@@ -106,19 +126,3 @@ function formatAllPrices(usd) {
         formatCurrency(usd, "UZS"),
     ].join(" · ");
 }
-
-$(function () {
-    // 1) Product list: fill every price cell
-    $(".price-multi").each(function () {
-        const usd = Number($(this).data("usd"));
-        $(this).text(Number.isNaN(usd) ? "" : formatAllPrices(usd));
-    });
-
-    // 2) Create form: live preview while typing
-    $(".product-price").on("input", function () {
-        const usd = parseFloat($(this).val());
-        $(".price-preview").text(
-            Number.isNaN(usd) || usd < 0 ? "" : formatAllPrices(usd),
-        );
-    });
-});
