@@ -137,8 +137,14 @@ class MemberService {
     /**SSR   */
 
     public async processSignup(input: MemberInput): Promise<Member> {
+        // Block only duplicate accounts, not every new signup
         const exist = await this.memberModel
-            .findOne({ memberType: MemberType.SHOP })
+            .findOne({
+                $or: [
+                    { memberNick: input.memberNick },
+                    { memberPhone: input.memberPhone },
+                ],
+            })
             .exec();
         if (exist) throw new Errors(HttpCode.BAD_REQUEST, Message.CREATE_FAILED);
 
@@ -147,9 +153,10 @@ class MemberService {
 
         try {
             const result = await this.memberModel.create(input);
-            result.memberPassword = "";
+            result.memberPassword = '';
             return result;
         } catch (err) {
+            console.log('Error, processSignup create:', err);
             throw new Errors(HttpCode.BAD_REQUEST, Message.CREATE_FAILED);
         }
     }
