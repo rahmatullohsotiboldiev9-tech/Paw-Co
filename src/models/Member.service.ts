@@ -186,11 +186,40 @@ class MemberService {
 
         return currentMember;
     }
-
     public async getUsers(): Promise<Member[]> {
         const result = await this.memberModel
-            .find({ memberType: MemberType.USER })
+            .aggregate([
+
+                { $match: { memberType: MemberType.USER } },
+                {
+                    $lookup: {
+                        from: "orders",
+                        let: { uid: "$_id" },
+                        pipeline: [
+                            {
+                                $match: {
+
+                                    $expr: { $eq: ["$memberId", "$$uid"] },
+
+                                    orderStatus: "FINISH",
+                                },
+                            },
+
+                            { $group: { _id: null, total: { $sum: "$orderTotal" } } },
+                        ],
+                        as: "spent",
+                    },
+                },
+
+                {
+                    $addFields: {
+                        totalSpent: { $ifNull: [{ $first: "$spent.total" }, 0] },
+                    },
+                },
+                { $project: { spent: 0 } },
+            ])
             .exec();
+
         if (!result) throw new Errors(HttpCode.NOT_FOUND, Message.NO_DATA_FOUND);
 
         return result;
@@ -206,6 +235,7 @@ class MemberService {
 
         return result;
     }
+
 
 }
 

@@ -28,24 +28,46 @@ $(function () {
         $("#process-btn").css("display", "flex");
     });
 
-    // Update product status from the table
+   
+    $(".new-product-status").on("focus", function () {
+       
+        $(this).data("previous", $(this).val());
+    });
+
     $(".new-product-status").on("change", async function (e) {
         const id = e.target.id;
-        const productStatus = $(`#${id}.new-product-status`).val();
+        const $select = $(this);
+        const productStatus = $select.val();
+
+       
+        if (productStatus === "DELETE" && !confirm("Are you sure to delete this product?")) {
+            $select.val($select.data("previous"));
+            return;
+        }
 
         try {
             const response = await axios.post(`/admin/product/${id}`, {
                 productStatus: productStatus,
             });
-            console.log("response:", response);
             const result = response.data;
+
             if (result.data) {
-                console.log("Product updated!");
-                $(".new-product-status").blur();
-            } else alert("Product update failed!");
+                if (productStatus === "DELETE") {
+                    // remove the row right away
+                    $select.closest("tr").fadeOut(200, function () {
+                        $(this).remove();
+                    });
+                } else {
+                    $select.blur();
+                }
+            } else {
+                alert("Product update failed!");
+                $select.val($select.data("previous"));
+            }
         } catch (err) {
             console.log(err);
             alert("Product update failed!");
+            $select.val($select.data("previous"));
         }
     });
 

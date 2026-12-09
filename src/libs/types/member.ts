@@ -14,6 +14,7 @@ export interface Member {
     memberDesc?: string;
     memberImage?: string;
     memberPoints: number;
+    totalSpent?: number;
     createdAt: Date;
     updatedAt: Date;
 }

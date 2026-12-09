@@ -50,6 +50,7 @@
                     <tr class="thead-light">
                       <th scope="col">No</th>
                       <th scope="col">Name</th>
+                      <th>Total Spent</th>
                       <th scope="col">Phone</th>
                       <th scope="col">Status</th>
                     </tr>
@@ -78,7 +79,9 @@
                                 </span>
                               </div>
                             </td>
-
+                            <td class="amount">
+                              <%= Number(member.total_spent).toLocaleString() %>
+                            </td>
                             <td>
                               <span class="member-phone">
                                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"

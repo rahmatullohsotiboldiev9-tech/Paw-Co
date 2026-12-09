@@ -93,9 +93,10 @@ class ProductService {
 
     /** SSR **/
     public async getAllProducts(): Promise<Product[]> {
-        const result = await this.productModel.find().exec();
+        const result = await this.productModel
+            .find({ productStatus: { $ne: ProductStatus.DELETE } })   // <- hide deleted
+            .exec();
         if (!result) throw new Errors(HttpCode.NOT_FOUND, Message.NO_DATA_FOUND);
-
         return result;
     }
 

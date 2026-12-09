@@ -100,7 +100,7 @@
   width: auto;
 }
 
-/* :not(.member-status) keeps this from overriding the status pill in the members table */
+
 .users-container .spec-select:not(.member-status) {
   position: relative;
   padding: 0px 7px;
@@ -117,7 +117,7 @@
   color: var(--ink);
 }
 
-/* Scoped now: the old rule also centred every table on the site */
+
 .users-container table td,
 .users-container table th {
   text-align: center;
@@ -127,4 +127,10 @@
 .users-container table thead th {
   background: #f2f7fb;
   color: var(--ink);
+}
+
+td.amount {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  color: #68b366;
 }
