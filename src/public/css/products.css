@@ -75,6 +75,10 @@
   align-items: center;
 }
 
+.dishes-table tr.search-match {
+  background: #fff6d6;
+}
+
 .products-container .board .food-container {
   position: relative;
   margin-top: 20px;

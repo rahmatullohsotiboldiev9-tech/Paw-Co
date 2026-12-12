@@ -151,20 +151,51 @@ function formatAllPrices(usd) {
 
 (function () {
     const input = document.getElementById('product-search');
-    const rows = document.querySelectorAll('.dishes-table tbody tr[data-id]');
+    const tbody = document.querySelector('.dishes-table tbody');
     const none = document.getElementById('product-no-match');
     const count = document.getElementById('product-count');
+    if (!input || !tbody) return;
+
+    const rows = Array.from(tbody.querySelectorAll('tr[data-id]'));
+
+    // data-attributes to search (data-name -> 'name', etc.)
+    const fields = ['name', 'collection', 'type', 'size', 'volume', 'price', 'nick', 'phone', 'status'];
+
+    // true = also hide rows that don't match, false = keep them below the matches
+    const HIDE_NON_MATCHES = false;
+
+    // remember the original order so clearing the search restores it
+    rows.forEach(function (tr, i) { tr.dataset.order = i; });
 
     input.addEventListener('input', function () {
         const q = input.value.trim().toLowerCase();
         let shown = 0;
-        rows.forEach(function (tr) {
-            const text = (tr.dataset.name + ' ' + tr.dataset.collection).toLowerCase();
-            const match = !q || text.includes(q);
-            tr.hidden = !match;
-            if (match) shown++;
+
+        const scored = rows.map(function (tr) {
+            let score = 0;
+            if (q) {
+                fields.forEach(function (f) {
+                    const value = String(tr.dataset[f] || '').toLowerCase();
+                    if (value.includes(q)) score += (f === 'name' ? 2 : 1);
+                });
+            }
+            return { tr: tr, score: score, order: Number(tr.dataset.order) };
         });
-        none.hidden = shown !== 0 || rows.length === 0;
-        count.textContent = q ? shown + ' of ' + rows.length : '';
+
+        // best matches first, ties keep their original order
+        scored.sort(function (a, b) {
+            return b.score - a.score || a.order - b.order;
+        });
+
+        scored.forEach(function (item) {
+            const isMatch = !q || item.score > 0;
+            tbody.appendChild(item.tr);              // moves the row into its new position
+            item.tr.classList.toggle('search-match', !!q && isMatch);
+            item.tr.hidden = HIDE_NON_MATCHES && !isMatch;
+            if (isMatch) shown++;
+        });
+
+        if (none) none.hidden = !q || shown !== 0;
+        if (count) count.textContent = q ? shown + ' of ' + rows.length : '';
     });
 })();

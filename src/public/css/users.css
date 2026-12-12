@@ -76,6 +76,10 @@
   align-items: center;
 }
 
+.user-table tr.search-match {
+  background: #d3ecf2;
+}
+
 .users-container .board .user-table {
   position: relative;
   width: 85%;
