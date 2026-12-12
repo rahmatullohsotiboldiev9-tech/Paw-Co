@@ -21,7 +21,7 @@
         </ul>
       </div>
 
-      <div class="restaurant-menu-frame">
+      <div class="shop-menu-frame">
         <div class="board">
           <div class="dishes-table">
             <span class="new-dish-txt" style="margin-bottom: 30px">
@@ -64,9 +64,11 @@
                     </td>
                     <td>
                       <select class="spec-select new-product-status" id="<%= value._id %>">
-                        <option value="PAUSE" <%=value.productStatus==='PAUSE' ? 'selected' : '' %>>PAUSE</option>
+
                         <option value="PROCESS" <%=value.productStatus==='PROCESS' ? 'selected' : '' %>>PROCESS</option>
+                        <option value="PAUSE" <%=value.productStatus==='PAUSE' ? 'selected' : '' %>>PAUSE</option>
                         <option value="DELETE" <%=value.productStatus==='DELETE' ? 'selected' : '' %>>DELETE</option>
+                        <option value="DELETE" <%=value.productStatus==='DELETE' ? 'selected' : '' %>>EDIT</option>
                       </select>
                     </td>
                     <!-- NEW: delete button -->
@@ -114,13 +116,13 @@
                   <option value="BEDDING" selected>Bedding</option>
                   <option value="ACCESSORIES">Accessories</option>
                   <option value="FOOD">Food</option>
-                  <option value="DHEALTH">Health</option>
+                  <option value="HEALTH">Health</option>
                   <option value="OTHER">Other</option>
                 </select>
               </div>
 
               <div class="half-input" id="product-collection">
-                <label>Food Volume</label>
+                <label>Product Volume</label>
                 <select class="product-size" name="productSize">
                   <option value="SMALL">Small</option>
                   <option value="MEDIUM" selected>Medium</option>
@@ -130,7 +132,7 @@
               </div>
 
               <div class="half-input" id="product-volume" style="display: none">
-                <label>Food Volume</label>
+                <label>Product Volume</label>
                 <select class="product-volume" name="productVolume">
                   <option value="0.5">0,5 grams</option>
                   <option value="1" selected>1 kg</option>
@@ -168,11 +170,7 @@
                   <input type="file" id="file" name="productImages" class="image-four"
                     onchange="previewFileHandler(this, 4)" />
                 </div>
-                <div class="upload-img-box">
-                  <img src="/img/upload.png" class="5" id="image-section-5" />
-                  <input type="file" id="file" name="productImages" class="image-five"
-                    onchange="previewFileHandler(this, 5)" />
-                </div>
+
                 <input name="shopIid" class="shop-id" hidden />
               </div>
             </div>

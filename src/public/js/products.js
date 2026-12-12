@@ -28,9 +28,9 @@ $(function () {
         $("#process-btn").css("display", "flex");
     });
 
-   
+
     $(".new-product-status").on("focus", function () {
-       
+
         $(this).data("previous", $(this).val());
     });
 
@@ -39,7 +39,7 @@ $(function () {
         const $select = $(this);
         const productStatus = $select.val();
 
-       
+
         if (productStatus === "DELETE" && !confirm("Are you sure to delete this product?")) {
             $select.val($select.data("previous"));
             return;
@@ -129,7 +129,7 @@ function previewFileHandler(input, order) {
 }
 
 // Rates are per 1 USD. PLACEHOLDERS: replace with current rates.
-const RATES = { USD: 1, KRW: 1400, UZS: 12500 };
+const RATES = { USD: 1, KRW: 13500, UZS: 12200 };
 
 function formatCurrency(usd, currency) {
     const digits = currency === "USD" ? 2 : 0;

@@ -4,9 +4,22 @@ import {
     ProductSize,
     ProductStatus,
 } from "../enums/product.enums";
+import { ObjectId } from "mongoose";
 
 export interface Product {
-    _id: Types.ObjectId;
+    _id: ObjectId;
+    shopId: ObjectId;
+    // ...existing fields
+}
+
+export interface ProductInput {
+    shopId?: ObjectId;
+    // ...existing fields
+}
+
+export interface Product {
+    _ObjectId: Types.ObjectId;
+    shopId: ObjectId;
     productStatus: ProductStatus;
     productCollection: ProductCollection;
     productName: string;

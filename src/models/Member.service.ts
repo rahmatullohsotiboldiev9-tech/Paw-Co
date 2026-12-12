@@ -136,6 +136,7 @@ class MemberService {
 
     /**SSR   */
 
+
     public async processSignup(input: MemberInput): Promise<Member> {
         // Block only duplicate accounts, not every new signup
         const exist = await this.memberModel
@@ -186,43 +187,73 @@ class MemberService {
 
         return currentMember;
     }
-    public async getUsers(): Promise<Member[]> {
-        const result = await this.memberModel
-            .aggregate([
+    public async getUsers(shopId: string): Promise<Member[]> {
+        const shopObjectId = shapeIntoMongooseObjectId(shopId);
 
+        return await this.memberModel
+            .aggregate([
                 { $match: { memberType: MemberType.USER } },
                 {
                     $lookup: {
                         from: "orders",
                         let: { uid: "$_id" },
                         pipeline: [
+                            { $match: { $expr: { $eq: ["$memberId", "$$uid"] } } },
                             {
-                                $match: {
-
-                                    $expr: { $eq: ["$memberId", "$$uid"] },
-
-                                    orderStatus: "FINISH",
+                                $lookup: {
+                                    from: "orderItems",
+                                    localField: "_id",
+                                    foreignField: "orderId",
+                                    as: "item",
                                 },
                             },
+                            { $unwind: "$item" },
+                            {
+                                $lookup: {
+                                    from: "products",
+                                    localField: "item.productId",
 
-                            { $group: { _id: null, total: { $sum: "$orderTotal" } } },
+                                    foreignField: "_id",
+                                    as: "product",
+                                },
+                            },
+                            { $unwind: "$product" },
+                            { $match: { "product.shopId": shopObjectId } },
+                            {
+                                $project: {
+                                    orderStatus: 1,
+                                    lineTotal: {
+                                        $multiply: ["$item.itemQuantity", "$item.itemPrice"],
+                                    },
+                                },
+                            },
                         ],
-                        as: "spent",
+                        as: "shopOrders",
                     },
                 },
-
+                { $match: { "shopOrders.0": { $exists: true } } },
                 {
                     $addFields: {
-                        totalSpent: { $ifNull: [{ $first: "$spent.total" }, 0] },
+                        totalSpent: {
+                            $sum: {
+                                $map: {
+                                    input: {
+                                        $filter: {
+                                            input: "$shopOrders",
+                                            as: "o",
+                                            cond: { $eq: ["$$o.orderStatus", "FINISH"] },
+                                        },
+                                    },
+                                    as: "o",
+                                    in: "$$o.lineTotal",
+                                },
+                            },
+                        },
                     },
                 },
-                { $project: { spent: 0 } },
+                { $project: { shopOrders: 0, memberPassword: 0 } },
             ])
             .exec();
-
-        if (!result) throw new Errors(HttpCode.NOT_FOUND, Message.NO_DATA_FOUND);
-
-        return result;
     }
 
 

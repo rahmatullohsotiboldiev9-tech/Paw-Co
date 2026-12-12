@@ -80,7 +80,7 @@
                               </div>
                             </td>
                             <td class="amount">
-                              <%= Number(member.total_spent).toLocaleString() %>
+                              <%= Number(value.totalSpent || 0).toLocaleString() %>$
                             </td>
                             <td>
                               <span class="member-phone">

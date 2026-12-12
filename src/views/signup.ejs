@@ -1,76 +1,64 @@
-<%- include('includes/header') %>
+<!DOCTYPE html>
+<html lang="en">
 
-  <link rel="stylesheet" type="text/css" href="/css/signup.css" />
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Paw & Co - Signup</title>
+  <link rel="stylesheet" href="/css/signup.css">
+</head>
 
-  <body>
-    <div class="signup-container">
-      <form onsubmit="return validateSignupForm()" action="/admin/signup" method="POST" enctype="multipart/form-data"
-        autocomplete="off">
-        <div class="signup-frame" style="width: 650px">
-          <div class="signup-top">
-            <span>Signup</span>
-            <div>Go back <a href="/admin">Home</a></div>
-            <p>
-              Already signed up?
-              <a href="/admin/login">Login</a>
-            </p>
-          </div>
+<body>
+  <div class="signup-page">
 
-          <div class="sign-input-frame" style="justify-content: space-between">
-            <div class="sign-up-frame">
-              <label>Shop *</label>
-              <input type="text" name="memberNick" class="member-nick" placeholder="Username" value=""
-                autocomplete="off" />
-            </div>
-            <div class="sign-up-frame">
-              <label>Phone *</label>
-              <input type="tel" name="memberPhone" class="member-phone" placeholder="Phone" value=""
-                autocomplete="off" />
-            </div>
-          </div>
+    <!-- LEFT: image panel -->
+    <aside class="signup-left">
+      <div class="signup-left-text">
+        <h2>Meet our shops</h2>
+        <p>Everything for happy pets, from food to accessories and care supplies.</p>
+      </div>
+      <img class="signup-hero upload-img-frame" src="/img/heropet.jpg" alt="Paw & Co pets">
+    </aside>
 
-          <div class="sign-input-frame" style="justify-content: space-between">
-            <div class="sign-up-frame">
-              <label>Password *</label>
-              <input type="password" name="memberPassword" class="member-password" placeholder="Password" value=""
-                autocomplete="new-password" />
-            </div>
-            <div class="sign-up-frame">
-              <label>Repeat password *</label>
-              <input type="password" name="confirmPassword" class="confirm-password" placeholder="Repeat password"
-                value="" autocomplete="new-password" />
-            </div>
-          </div>
+    <!-- RIGHT: form -->
+    <main class="signup-right">
+      <div class="signup-logo">PAW &amp; CO<small>PET SUPPLIES</small></div>
 
-          <div class="signup-input-frame">
-            <div class="media-frame">
-              <img class="upload-img-frame" src="/img/heropet.jpg" />
-              <div class="upload-container">
-                <span class="media-text">Shop image</span>
-                <div class="file-box bs3-primary preview-image" style="margin-top: 15px; display: flex">
-                  <input class="upload-name" value="Choose image" disabled="disabled" />
-                  <label for="input-file" class="file-input-label">Upload Image</label>
-                  <input type="file" id="input-file" class="upload-hidden form-control-file member-image"
-                    name="memberImage" accept=".jpg,.jpeg,.png" />
-                </div>
-                <p class="thumbnail-desc">
-                  Please upload Shop image.<br />
-                  Attention only: .jpg, .jpeg, or .png formats allowed!
-                </p>
-              </div>
-            </div>
-          </div>
+      <!-- KEEP your existing form action, method, enctype, ids and names -->
+      <form class="signup-form" action="/admin/signup" method="POST" enctype="multipart/form-data"
+        onsubmit="return validateSignupForm()">
+        <h1>Register</h1>
+        <p class="signup-sub">Please enter your information in the fields below</p>
 
-          <input name="memberType" value="Shop" hidden />
+        <label for="shop">Shop</label>
+        <input type="text" id="shop" name="memberNick" placeholder="Enter your username" required>
 
-          <button class="signup-btn btn" name="signup" type="submit">
-            Signup
-          </button>
+        <label for="phone">Phone</label>
+        <input type="tel" id="phone" name="memberPhone" placeholder="Enter your phone" required>
+
+        <label for="password">Password</label>
+        <input type="password" id="password" name="memberPassword" placeholder="Enter your password" required>
+
+        <label for="repeat">Confirm password</label>
+        <input type="password" id="repeat" name="repeatPassword" placeholder="Confirm your password" required>
+
+        <label for="member-image">Shop image</label>
+        <div class="upload-row file-box">
+          <label for="member-image" class="upload-btn" title="Choose image">
+            <img src="/img/upload.png" alt="Choose image">
+          </label>
+          <input type="file" id="member-image" name="memberImage" class="upload-hidden" accept=".jpg,.jpeg,.png" hidden>
+          <p class="hint">Click the icon to choose a shop image.<br>Only .jpg, .jpeg or .png formats allowed.</p>
         </div>
+
+        <button type="submit" class="signup-btn">Signup</button>
+        <p class="signup-login">Already have an account? <a href="/admin/login">Login</a></p>
       </form>
-    </div>
+    </main>
 
-    <script type="text/javascript" src="/js/signup.js"></script>
-  </body>
+  </div>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="/js/signup.js"></script>
+</body>
 
-  <%- include('includes/footer') %>
+</html>

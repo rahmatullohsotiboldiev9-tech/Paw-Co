@@ -47,7 +47,7 @@
 }
 
 /* ---------- Page layout ---------- */
-.products-container .restaurant-menu-frame {
+.products-container .shop-menu-frame {
   position: relative;
   padding-bottom: 80px;
   width: 100%;
@@ -56,7 +56,7 @@
   align-items: center;
 }
 
-.products-container .restaurant-menu-frame .board {
+.products-container .shop-menu-frame .board {
   position: relative;
   margin-top: 100px;
   width: 1320px;
@@ -75,7 +75,7 @@
   align-items: center;
 }
 
-.products-container .board .dish-container {
+.products-container .board .food-container {
   position: relative;
   margin-top: 20px;
   width: 100%;
@@ -86,7 +86,7 @@
 
 
 /* ---------- Text ---------- */
-.products-container .new-dish-txt {
+.products-container .new-food-txt {
   font-family: var(--serif);
   font-size: 30px;
   line-height: 25px;
@@ -115,7 +115,7 @@
   flex-direction: column;
 }
 
-.products-container .dish-container .half-input-frame {
+.products-container .food-container .half-input-frame {
   position: relative;
   margin-top: 25px;
   width: 100%;

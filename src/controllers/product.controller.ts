@@ -5,10 +5,11 @@ import ProductService from "../models/Product.service";
 import { AdminRequest, ExtendedRequest } from "../libs/types/member";
 import { ProductInput, ProductInquiry } from "../libs/types/product";
 import { ProductCollection } from "../libs/enums/product.enums";
-
+import { shapeIntoMongooseObjectId } from "../libs/utils/config";
 
 const productService = new ProductService();
 const productController: T = {};
+
 /** SPA */
 
 productController.getProducts = async (req: Request, res: Response) => {
@@ -24,7 +25,6 @@ productController.getProducts = async (req: Request, res: Response) => {
             inquiry.productCollection = productCollection as ProductCollection;
         if (search) inquiry.search = String(search);
         const result = await productService.getProducts(inquiry);
-
 
         res.status(200).json(result);
     } catch (err) {
@@ -50,24 +50,20 @@ productController.getProduct = async (req: ExtendedRequest, res: Response) => {
     }
 };
 
-
-
 /** SSR */
-productController.getAllProducts = async (req: Request, res: Response) => {
+
+productController.getAllProducts = async (req: AdminRequest, res: Response) => {
     try {
         console.log("getAllProducts");
-        const data = await productService.getAllProducts();
-        console.log("Products", data)
+        const data = await productService.getAllProducts(req.member._id.toString());
 
         res.render("products", { products: data });
     } catch (err) {
-        console.log("Error, getAllProducts :", err);
+        console.log("Error, getAllProducts:", err);
         if (err instanceof Errors) res.status(err.code).json(err);
         else res.status(Errors.standard.code).json(Errors.standard);
     }
 };
-
-
 
 productController.createNewProduct = async (
     req: AdminRequest,
@@ -80,8 +76,9 @@ productController.createNewProduct = async (
             throw new Errors(HttpCode.INTERNAL_SERVER_ERROR, Message.CREATE_FAILED);
 
         const data: ProductInput = req.body;
+        data.shopId = shapeIntoMongooseObjectId(req.member._id); // link product to this shop
         data.productImages = req.files?.map((ele) => {
-            return ele.path.replace(/\\/g, "/"); // bu - replace(/\\/g, "/"); Windows pathni to'g'ri formatlash uchun
+            return ele.path.replace(/\\/g, "/");
         });
 
         await productService.createNewProduct(data);
@@ -98,15 +95,19 @@ productController.createNewProduct = async (
     }
 };
 
-productController.updateChosenProduct = async (req: Request, res: Response) => {
+productController.updateChosenProduct = async (req: AdminRequest, res: Response) => {
     try {
         console.log("updateChosenProduct");
         const id = req.params.id;
-        const result = await productService.updateChosenProduct(id, req.body);
+        const result = await productService.updateChosenProduct(
+            req.member._id.toString(),
+            id,
+            req.body
+        );
 
         res.status(HttpCode.OK).json({ data: result });
     } catch (err) {
-        console.log("Error, updateChosenProduct  :", err);
+        console.log("Error, updateChosenProduct:", err);
         if (err instanceof Errors) res.status(err.code).json(err);
         else res.status(Errors.standard.code).json(Errors.standard);
     }
