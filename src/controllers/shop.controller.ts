@@ -101,7 +101,7 @@ shopController.logout = async (req: AdminRequest, res: Response) => {
     try {
         req.session.destroy(function () {
             res.send(
-                `<script>alert("We hope you ome back again 🐾"); window.location.replace("/admin");</script>`
+                `<script>alert("We hope you come back again 😉 "); window.location.replace("/admin");</script>`
             );
         });
     } catch (err) {
