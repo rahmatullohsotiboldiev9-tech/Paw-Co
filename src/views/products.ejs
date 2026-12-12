@@ -27,11 +27,16 @@
             <span class="new-dish-txt" style="margin-bottom: 30px">
               Shop collection
             </span>
+            <div class="search-bar">
+              <input type="search" id="product-search" placeholder="Search products" autocomplete="off" />
+              <span id="product-count" class="search-count"></span>
+            </div>
             <table class="table table-bordered table-hover">
               <thead class="thead-light">
                 <tr class="thead-light">
                   <th scope="col">T/r</th>
                   <th scope="col">Product Name</th>
+                  <th scope="col">Image</th>
                   <th scope="col">Product Type</th>
                   <th scope="col">Product Volume</th>
                   <th scope="col">Product Price</th>
@@ -43,12 +48,22 @@
               <tbody style="background: white">
                 <!--  LOOP PRODUCTS: START  -->
                 <% products.map(function(value, key) { %>
-                  <tr>
+                  <tr data-id="<%= value._id %>" data-name="<%= value.productName %>"
+                    data-collection="<%= value.productCollection %>" data-price="<%= value.productPrice %>"
+                    data-count="<%= value.productLeftCount %>" data-size="<%= value.productSize %>"
+                    data-volume="<%= value.productVolume %>" data-desc="<%= value.productDesc %>">
                     <td>
                       <%= key + 1 %>
                     </td>
                     <td>
                       <%= value.productName %>
+                    </td>
+                    <td class="product-img-cell">
+                      <% if (value.productImages && value.productImages.length) { %>
+                        <img class="product-thumb" src="/<%= value.productImages[0] %>" alt="<%= value.productName %>">
+                        <% } else { %>
+                          <span class="no-image">No image</span>
+                          <% } %>
                     </td>
                     <td>
                       <%= value.productCollection %>
@@ -63,18 +78,19 @@
                       <%= value.productLeftCount %>
                     </td>
                     <td>
-                      <select class="spec-select new-product-status" id="<%= value._id %>">
-
+                      <select class="spec-select new-product-status" id="<%= value._id %>"
+                        data-status="<%= value.productStatus %>">
                         <option value="PROCESS" <%=value.productStatus==='PROCESS' ? 'selected' : '' %>>PROCESS</option>
                         <option value="PAUSE" <%=value.productStatus==='PAUSE' ? 'selected' : '' %>>PAUSE</option>
                         <option value="DELETE" <%=value.productStatus==='DELETE' ? 'selected' : '' %>>DELETE</option>
-                        <option value="DELETE" <%=value.productStatus==='DELETE' ? 'selected' : '' %>>EDIT</option>
+                        <option value="EDIT">EDIT</option>
                       </select>
                     </td>
-                    <!-- NEW: delete button -->
-
                   </tr>
                   <% }) %>
+                    <tr id="product-no-match" hidden>
+                      <td colspan="8" class="text-center text-muted">No products match your search.</td>
+                    </tr>
                     <!--  LOOP PRODUCTS: END  -->
               </tbody>
             </table>
@@ -170,8 +186,6 @@
                   <input type="file" id="file" name="productImages" class="image-four"
                     onchange="previewFileHandler(this, 4)" />
                 </div>
-
-                <input name="shopIid" class="shop-id" hidden />
               </div>
             </div>
 
@@ -185,6 +199,139 @@
         </div>
       </div>
     </div>
+
+    <!-- EDIT PRODUCT MODAL -->
+    <div id="edit-modal" class="edit-modal" hidden>
+      <div class="edit-box">
+        <h4>Edit product</h4>
+        <input type="hidden" id="edit-id" />
+
+        <label>Product Name</label>
+        <input type="text" id="edit-name" />
+
+        <label>Product Type</label>
+        <select id="edit-collection">
+          <option value="BEDDING">Bedding</option>
+          <option value="ACCESSORIES">Accessories</option>
+          <option value="FOOD">Food</option>
+          <option value="HEALTH">Health</option>
+          <option value="OTHER">Other</option>
+        </select>
+
+        <div id="edit-size-row">
+          <label>Product Size</label>
+          <select id="edit-size">
+            <option value="SMALL">Small</option>
+            <option value="MEDIUM">Medium</option>
+            <option value="LARGE">Large</option>
+            <option value="SET">Set</option>
+          </select>
+        </div>
+
+        <div id="edit-volume-row" hidden>
+          <label>Product Volume</label>
+          <select id="edit-volume">
+            <option value="0.5">0,5 grams</option>
+            <option value="1">1 kg</option>
+            <option value="1.2">1,2 kg</option>
+            <option value="1.5">1,5 kg</option>
+            <option value="2">2 kg</option>
+          </select>
+        </div>
+
+        <label>Price (USD)</label>
+        <input type="number" id="edit-price" step="0.01" min="0" />
+
+        <label>Left Count</label>
+        <input type="number" id="edit-count" min="0" />
+
+        <label>Description</label>
+        <textarea id="edit-desc" rows="3"></textarea>
+
+        <div class="edit-actions">
+          <button type="button" class="btn btn-danger" id="edit-cancel">Cancel</button>
+          <button type="button" class="btn btn-primary" id="edit-save">Save</button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        const $ = (id) => document.getElementById(id);
+        const modal = $('edit-modal');
+
+        // The table shows volume for SUPPLIES and size for everything else; the form does the same.
+        function toggleVolume() {
+          const supplies = $('edit-collection').value === 'SUPPLIES';
+          $('edit-volume-row').hidden = !supplies;
+          $('edit-size-row').hidden = supplies;
+        }
+        $('edit-collection').addEventListener('change', toggleVolume);
+
+        // Capture phase: runs before the status handler in products.js,
+        // so "EDIT" is never sent to the server as a status.
+        document.addEventListener('change', function (e) {
+          const sel = e.target;
+          if (!sel.matches || !sel.matches('.new-product-status') || sel.value !== 'EDIT') return;
+          e.stopImmediatePropagation();
+          sel.value = sel.dataset.status; // put the dropdown back
+          openEdit(sel.closest('tr'));
+        }, true);
+
+        function openEdit(tr) {
+          const d = tr.dataset;
+          $('edit-id').value = d.id;
+          $('edit-name').value = d.name;
+
+          const col = $('edit-collection');
+          if (![...col.options].some((o) => o.value === d.collection)) {
+            col.add(new Option(d.collection, d.collection)); // e.g. SUPPLIES
+          }
+          col.value = d.collection;
+
+          if (d.size) $('edit-size').value = d.size;
+          if (d.volume) $('edit-volume').value = d.volume;
+          $('edit-price').value = d.price;
+          $('edit-count').value = d.count;
+          $('edit-desc').value = d.desc;
+          toggleVolume();
+          modal.hidden = false;
+        }
+
+        function closeEdit() { modal.hidden = true; }
+        $('edit-cancel').addEventListener('click', closeEdit);
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeEdit(); });
+
+        $('edit-save').addEventListener('click', async function () {
+          const body = {
+            productName: $('edit-name').value.trim(),
+            productCollection: $('edit-collection').value,
+            productPrice: Number($('edit-price').value),
+            productLeftCount: Number($('edit-count').value),
+            productDesc: $('edit-desc').value.trim(),
+          };
+          if (body.productCollection === 'SUPPLIES') body.productVolume = Number($('edit-volume').value);
+          else body.productSize = $('edit-size').value;
+
+          if (!body.productName || !body.productDesc || body.productPrice < 0 || body.productLeftCount < 0) {
+            alert('Please fill in all fields with valid values.');
+            return;
+          }
+
+          try {
+            const res = await fetch('/admin/product/' + $('edit-id').value, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(body),
+            });
+            if (!res.ok) throw new Error('Update failed');
+            location.reload();
+          } catch (err) {
+            alert('Could not update the product. Check the values and try again.');
+          }
+        });
+      })();
+    </script>
 
     <script type="text/javascript" src="/js/products.js"></script>
   </body>

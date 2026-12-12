@@ -148,3 +148,23 @@ function formatAllPrices(usd) {
         formatCurrency(usd, "UZS"),
     ].join(" · ");
 }
+
+(function () {
+    const input = document.getElementById('product-search');
+    const rows = document.querySelectorAll('.dishes-table tbody tr[data-id]');
+    const none = document.getElementById('product-no-match');
+    const count = document.getElementById('product-count');
+
+    input.addEventListener('input', function () {
+        const q = input.value.trim().toLowerCase();
+        let shown = 0;
+        rows.forEach(function (tr) {
+            const text = (tr.dataset.name + ' ' + tr.dataset.collection).toLowerCase();
+            const match = !q || text.includes(q);
+            tr.hidden = !match;
+            if (match) shown++;
+        });
+        none.hidden = shown !== 0 || rows.length === 0;
+        count.textContent = q ? shown + ' of ' + rows.length : '';
+    });
+})();

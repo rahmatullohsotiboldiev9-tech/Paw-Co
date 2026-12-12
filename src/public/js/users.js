@@ -1,3 +1,4 @@
+
 console.log("Users frontend javascript file");
 
 $(function () {
@@ -25,3 +26,19 @@ $(function () {
             });
     });
 });
+function renderUsers() {
+    const q = searchInput.value.toLowerCase();
+    const min = parseFloat(minSpent.value) || 0;
+    const max = parseFloat(maxSpent.value) || Infinity;
+    const sort = sortSpent.value;
+
+
+    if (sort === "asc") result.sort((a, b) => a.totalSpent - b.totalSpent);
+    if (sort === "desc") result.sort((a, b) => b.totalSpent - a.totalSpent);
+
+    drawTable(result); // your existing function that builds the table rows
+}
+
+[searchInput, sortSpent, minSpent, maxSpent].forEach(el =>
+    el.addEventListener("input", renderUsers)
+);

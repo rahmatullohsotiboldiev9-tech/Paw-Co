@@ -134,3 +134,64 @@ td.amount {
   font-variant-numeric: tabular-nums;
   color: #68b366;
 }
+
+.search-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 18px;
+}
+
+.search-bar input {
+  flex: 1;
+  max-width: 420px;
+  padding: 10px 120px;
+  border: 1px solid #44b7e9;
+  border-radius: 999px;
+  background: #fff;
+  font-size: 15px;
+  outline: none;
+}
+
+.search-bar input:focus {
+  border-color: #1e2a4a;
+  box-shadow: 0 0 0 3px rgba(30, 42, 74, 0.12);
+}
+
+.search-count {
+  color: #777;
+  font-size: 13px;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin: 20px 0;
+}
+
+.filters input,
+.filters select {
+  padding: 10px 16px;
+  border: 1px solid #6bb5e8;
+  border-radius: 999px;
+  background: #fff;
+  font-size: 16px;
+  text-align: center;
+  outline: none;
+}
+
+.filters #searchInput {
+  flex: 1 1 260px;
+  max-width: 400px;
+}
+
+.filters select {
+  width: auto;
+  min-width: 190px;
+}
+
+.filters input[type="text"] {
+  width: auto;
+}

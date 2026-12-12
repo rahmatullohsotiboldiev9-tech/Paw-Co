@@ -1,17 +1,29 @@
 console.log('Signup frontend javascript file');
 
 $(function () {
+    const defaultHero = $('.signup-hero').attr('src'); // remember the Pet Shop image
+
     $('#member-image').on('change', function () {
         const file = this.files[0];
-        if (!file) return;
+
+        // no file chosen: go back to the default image
+        if (!file) {
+            $('.signup-hero').attr('src', defaultHero).removeClass('Success');
+            return;
+        }
 
         const validImageType = ['image/jpg', 'image/jpeg', 'image/png'];
         if (!validImageType.includes(file.type)) {
             alert('Please insert only jpeg, jpg and png!');
             this.value = '';
+            $('.signup-hero').attr('src', defaultHero).removeClass('Success');
             return;
         }
-        $('.upload-btn img').attr('src', URL.createObjectURL(file));
+
+        // show the chosen image on the left panel
+        $('.signup-hero')
+            .attr('src', URL.createObjectURL(file))
+            .addClass('Success');
     });
 });
 
