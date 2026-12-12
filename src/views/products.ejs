@@ -53,42 +53,43 @@
                     data-count="<%= value.productLeftCount %>" data-size="<%= value.productSize %>"
                     data-volume="<%= value.productVolume %>" data-status="<%= value.productStatus %>"
                     data-desc="<%= value.productDesc %>">
-                    <%= key + 1 %>
-                      </td>
-                      <td>
-                        <%= value.productName %>
-                      </td>
-                      <td class="product-img-cell">
-                        <% if (value.productImages && value.productImages.length) { %>
-                          <img class="product-thumb" src="/<%= value.productImages[0] %>"
-                            alt="<%= value.productName %>">
-                          <% } else { %>
-                            <span class="no-image">No image</span>
-                            <% } %>
-                      </td>
-                      <td>
-                        <%= value.productCollection %>
-                      </td>
-                      <td>
-                        <%= value.productCollection==='SUPPLIES' ? value.productVolume : value.productSize %>
-                      </td>
-                      <td>
-                        <%= value.productPrice %>
-                      </td>
-                      <td>
-                        <%= value.productLeftCount %>
-                      </td>
-                      <td>
-                        <select class="spec-select new-product-status" id="<%= value._id %>"
-                          data-status="<%= value.productStatus %>">
-                          <option value="PROCESS" <%=value.productStatus==='PROCESS' ? 'selected' : '' %>>PROCESS
-                          </option>
-                          <option value="PAUSE" <%=value.productStatus==='PAUSE' ? 'selected' : '' %>>PAUSE</option>
-                          <option value="DELETE" <%=value.productStatus==='DELETE' ? 'selected' : '' %>>DELETE
-                          </option>
-                          <option value="EDIT">EDIT</option>
-                        </select>
-                      </td>
+                    <td>
+                      <%= key + 1 %>
+                    </td>
+                    </td>
+                    <td>
+                      <%= value.productName %>
+                    </td>
+                    <td class="product-img-cell">
+                      <% if (value.productImages && value.productImages.length) { %>
+                        <img class="product-thumb" src="/<%= value.productImages[0] %>" alt="<%= value.productName %>">
+                        <% } else { %>
+                          <span class="no-image">No image</span>
+                          <% } %>
+                    </td>
+                    <td>
+                      <%= value.productCollection %>
+                    </td>
+                    <td>
+                      <%= value.productCollection==='SUPPLIES' ? value.productVolume : value.productSize %>
+                    </td>
+                    <td>
+                      <%= value.productPrice %>
+                    </td>
+                    <td>
+                      <%= value.productLeftCount %>
+                    </td>
+                    <td>
+                      <select class="spec-select new-product-status" id="<%= value._id %>"
+                        data-status="<%= value.productStatus %>">
+                        <option value="PROCESS" <%=value.productStatus==='PROCESS' ? 'selected' : '' %>>PROCESS
+                        </option>
+                        <option value="PAUSE" <%=value.productStatus==='PAUSE' ? 'selected' : '' %>>PAUSE</option>
+                        <option value="DELETE" <%=value.productStatus==='DELETE' ? 'selected' : '' %>>DELETE
+                        </option>
+                        <option value="EDIT">EDIT</option>
+                      </select>
+                    </td>
 
                   </tr>
                   <% }) %>
