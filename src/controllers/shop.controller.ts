@@ -99,9 +99,10 @@ shopController.processLogin = async (
 
 shopController.logout = async (req: AdminRequest, res: Response) => {
     try {
-        console.log("logout");
         req.session.destroy(function () {
-            res.redirect("/admin");
+            res.send(
+                `<script>alert("We hope you ome back again 🐾"); window.location.replace("/admin");</script>`
+            );
         });
     } catch (err) {
         console.log("Error, logout:", err);
