@@ -10,9 +10,6 @@ import { ViewInput } from "../libs/types/view";
 import { ViewGroup } from "../libs/enums/view.enum";
 
 class ProductService {
-    createNewProduct(data: ProductInput) {
-        throw new Error("Method not implemented.");
-    }
     private readonly productModel;
     public viewService;
 
@@ -25,28 +22,37 @@ class ProductService {
     public async getProducts(inquiry: ProductInquiry): Promise<Product[]> {
         const match: T = { productStatus: ProductStatus.PROCESS };
 
+        // Category filter and search are now independent of each other
         if (inquiry.productCollection) {
             match.productCollection = inquiry.productCollection;
-            if (inquiry.search) match.productName = { $regex: new RegExp(inquiry.search, "i") };
         }
+        if (inquiry.search) {
+            match.productName = { $regex: new RegExp(inquiry.search, "i") };
+        }
+
+        // Safe defaults so $skip / $limit never receive NaN
+        const page = Number(inquiry.page) || 1;
+        const limit = Number(inquiry.limit) || 8;
+        const orderField = inquiry.order || "createdAt";
+
         const sort: T =
-            inquiry.order === "productPrice"
-                ? { [inquiry.order]: 1 }
-                : { [inquiry.order]: -1 };
+            orderField === "productPrice"
+                ? { [orderField]: 1 }
+                : { [orderField]: -1 };
 
         const result = await this.productModel
             .aggregate([
                 { $match: match },
                 { $sort: sort },
-                { $skip: (inquiry.page * 1 - 1) * inquiry.limit },
-                { $limit: inquiry.limit * 1 },
+                { $skip: (page - 1) * limit },
+                { $limit: limit },
             ])
             .exec();
-        if (!result) throw new Errors(HttpCode.NOT_FOUND, Message.NO_DATA_FOUND);
 
+        // aggregate() returns [] (never null) when nothing matches,
+        // so an empty tab simply returns an empty array.
         return result;
     }
-
 
     public async getProduct(
         memberId: Types.ObjectId | null,
@@ -71,11 +77,9 @@ class ProductService {
             };
             const existView = await this.viewService.checkViewExistence(input);
 
-
             console.log("exist:", existView);
             if (!existView) {
                 // Insert New View Log
-
                 await this.viewService.insertMemberView(input);
 
                 // Increase counts
@@ -93,8 +97,21 @@ class ProductService {
         return result;
     }
 
-
     /** SSR **/
+    public async createNewProduct(input: ProductInput): Promise<Product> {
+        try {
+            // New products are visible on the public page right away.
+            // If the input already has a productStatus, it overrides this default.
+            return await this.productModel.create({
+                productStatus: ProductStatus.PROCESS,
+                ...input,
+            });
+        } catch (err) {
+            console.log("Error, model:createNewProduct:", err);
+            throw new Errors(HttpCode.BAD_REQUEST, Message.CREATE_FAILED);
+        }
+    }
+
     public async getAllProducts(shopId: string): Promise<Product[]> {
         return await this.productModel
             .find({

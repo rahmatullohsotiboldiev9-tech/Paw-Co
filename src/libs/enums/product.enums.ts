@@ -30,6 +30,6 @@ export enum ProductCollection {
     GROOMING = "GROOMING",
     HEALTH = "HEALTH",
     BEDDING = "BEDDING",
-    OTHER = "OTHER",
+    ANIMALS = "ANIMALS",
     SUPPLIES = "SUPPLIES",
 }
