@@ -25,11 +25,9 @@ export enum ProductStatus {
 
 export enum ProductCollection {
     FOOD = "FOOD",
-    TOYS = "TOYS",
     ACCESSORIES = "ACCESSORIES",
-    GROOMING = "GROOMING",
     HEALTH = "HEALTH",
     BEDDING = "BEDDING",
     ANIMALS = "ANIMALS",
-    SUPPLIES = "SUPPLIES",
+
 }
