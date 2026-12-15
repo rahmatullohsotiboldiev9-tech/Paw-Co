@@ -22,14 +22,14 @@ class ProductService {
     public async getProducts(inquiry: ProductInquiry): Promise<Product[]> {
         const match: T = { productStatus: ProductStatus.PROCESS };
 
-        // Category filter and search are now independent of each other
         if (inquiry.productCollection) {
             match.productCollection = inquiry.productCollection;
         }
-        if (inquiry.search) {
-            match.productName = { $regex: new RegExp(inquiry.search, "i") };
-        }
 
+        if (inquiry.search) {
+            const escaped = inquiry.search.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+            match.productName = { $regex: new RegExp(escaped, "i") };
+        }
         // Safe defaults so $skip / $limit never receive NaN
         const page = Number(inquiry.page) || 1;
         const limit = Number(inquiry.limit) || 8;
