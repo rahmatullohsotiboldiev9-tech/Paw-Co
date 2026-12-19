@@ -4,12 +4,13 @@
 
   <body>
     <div class="home-container">
-      <div class="navigation-menu">
-        <ul class="nav justify-content-center">
+
+      <nav class="navigation-menu" aria-label="Main">
+        <ul class="nav">
           <li class="nav-item">
             <a class="nav-link" href="/admin" aria-current="page">Home</a>
           </li>
-          <% if(!member) { %>
+          <% if (!member) { %>
             <li class="nav-item">
               <a class="nav-link" href="/admin/signup">Signup</a>
             </li>
@@ -28,25 +29,24 @@
               </li>
               <% } %>
         </ul>
-      </div>
+      </nav>
 
       <main class="hero">
         <div class="hero-copy">
-          <h1 class="hero-title">
-            PAW & CO
-          </h1>
+          <h1 class="hero-title">Everything your pet needs, at any hour.</h1>
           <p class="hero-lede">
-            Our Mission is to provide finding pet food, toys and essentials effortless.
-            And, Our vision is to care for every pet like family.
+            Our mission is to make finding pet food, toys and essentials effortless.
+            Our vision is to care for every pet like family.
           </p>
-
         </div>
 
         <figure class="hero-photo">
-          <img src="/img/heropet.jpg" alt="A happy dog sitting in the shop" onerror="this.hidden = true" />
+          <video class="hero-video" src="/img/parrot.gif.mp4" autoplay loop muted playsinline
+            aria-label="A scarlet macaw flying" onerror="this.hidden = true"></video>
           <figcaption class="photo-badge">Open 24 Hours</figcaption>
         </figure>
       </main>
+
     </div>
   </body>
 

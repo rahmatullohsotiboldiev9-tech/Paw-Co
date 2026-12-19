@@ -3,6 +3,11 @@
   (sky blue background, navy text, honey accent, navy pill buttons).
   Replace the whole of your products.css with this file.
   Keep home-theme.css linked AFTER it: it still colours the owner menu and members table.
+
+  >>> Every edit in this file is marked with a comment starting with ">>>".
+  >>> Search for ">>>" to jump between changes.
+  >>> CHANGED = an existing rule that was edited. NEW = something added.
+  >>> Anything without a ">>>" marker is exactly as you had it.
 */
 
 .products-container {
@@ -12,6 +17,10 @@
   --ink: #1b2a4e;
   --serif: "Source Serif Pro", serif;
   --sans: "GT Walsheim Pro", sans-serif;
+
+  /* >>> NEW: two tokens used by the form card (pale field fill and field border) */
+  --field: #f5f9fd;
+  --line: #d5e0ec;
 
   position: relative;
   width: auto;
@@ -87,14 +96,49 @@
   align-items: center;
 }
 
+/* >>> NEW: the form card. Your HTML uses class="dish-container" but the old CSS only
+   >>> targeted ".food-container", so none of the form styles were reaching the form.
+   >>> I don't set "display" here, so your inline display:none and the New Product
+   >>> button keep working exactly as before. */
+.products-container .dish-container {
+  box-sizing: border-box;
+  position: relative;
+  width: 100%;
+  max-width: 920px;
+  margin: 20px auto 0;
+  padding: 36px 40px 32px;
+  background: var(--oat);
+  border-radius: 18px;
+  box-shadow:
+    0 1px 0 rgba(27, 42, 78, 0.06),
+    0 18px 40px -18px rgba(27, 42, 78, 0.28);
+}
 
+/* >>> NEW: the title row sits flush at the top of the card */
+.products-container .dish-container>.long-input:first-child {
+  margin-top: 0;
+}
 
 /* ---------- Text ---------- */
-.products-container .new-food-txt {
+/* >>> CHANGED: added .new-dish-txt (your HTML's class) next to .new-food-txt,
+   >>> and made the title a little larger */
+.products-container .new-food-txt,
+.products-container .new-dish-txt {
   font-family: var(--serif);
-  font-size: 30px;
-  line-height: 25px;
+  font-size: 28px;
+  line-height: 32px;
   color: var(--ink);
+}
+
+/* >>> CHANGED: underline now spans the full width of the title text */
+.products-container .new-dish-txt::after {
+  content: "";
+  display: block;
+  width: 100%;
+  height: 4px;
+  margin-top: 12px;
+  border-radius: 2px;
+  background: var(--honey);
 }
 
 .products-container .long-input label,
@@ -119,22 +163,27 @@
   flex-direction: column;
 }
 
-.products-container .food-container .half-input-frame {
+/* >>> CHANGED: added .dish-container, and switched the row from flex to a grid so
+   >>> two fields share a row on desktop and stack on narrow screens by themselves */
+.products-container .food-container .half-input-frame,
+.products-container .dish-container .half-input-frame {
   position: relative;
   margin-top: 25px;
   width: 100%;
-  display: flex;
-  flex-direction: row;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
 }
 
+/* >>> CHANGED: width 49% -> 100% (the grid now sets the column widths) */
 .products-container .half-input-frame .half-input {
   position: relative;
-  width: 49%;
+  width: 100%;
   display: flex;
   flex-direction: column;
 }
 
+/* >>> CHANGED: pale fill, 1px border, rounder corners (was white + drop shadow, 5px radius) */
 .products-container .long-input input,
 .products-container .long-input textarea,
 .products-container .long-input select,
@@ -143,14 +192,16 @@
   position: relative;
   margin-top: 10px;
   width: 100%;
+  box-sizing: border-box;
   border: none;
-  border-radius: 5px;
-  background: var(--oat);
-  box-shadow: 0 0 0 1px rgba(27, 42, 78, 0.14), 0 2px 6px rgba(27, 42, 78, 0.08);
+  border-radius: 10px;
+  background: var(--field);
+  box-shadow: 0 0 0 1px var(--line);
   font-family: var(--sans);
   font-size: 15px;
   line-height: 26px;
   color: var(--ink);
+  transition: box-shadow 0.15s ease, background-color 0.15s ease;
 }
 
 .products-container .long-input input,
@@ -159,9 +210,11 @@
   height: 54px;
 }
 
+/* >>> CHANGED: added resize: vertical so the description box can't be dragged sideways */
 .products-container .long-input textarea {
   padding: 20px;
   height: 200px;
+  resize: vertical;
 }
 
 .products-container .long-input select,
@@ -181,11 +234,23 @@
   opacity: 1;
 }
 
+/* >>> NEW: fields turn white on focus */
+.products-container .long-input input:focus,
+.products-container .long-input textarea:focus,
+.products-container .long-input select:focus,
+.products-container .half-input input:focus,
+.products-container .half-input select:focus {
+  background: var(--oat);
+}
+
+/* >>> CHANGED: keyboard focus is now a navy ring with a honey halo (was a plain navy outline) */
 .products-container input:focus-visible,
 .products-container textarea:focus-visible,
 .products-container select:focus-visible {
-  outline: 2px solid var(--ink);
-  outline-offset: 2px;
+  outline: none;
+  box-shadow:
+    0 0 0 2px var(--ink),
+    0 0 0 5px rgba(74, 185, 240, 0.55);
 }
 
 /* ---------- Image upload ---------- */
@@ -196,43 +261,66 @@
   flex-direction: column;
 }
 
+/* >>> CHANGED: four equal square tiles in a grid (was a fixed 250px row, 19% wide boxes) */
 .products-container .media-frame {
   position: relative;
   margin-top: 10px;
   width: 100%;
-  height: 250px;
-  display: flex;
-  flex-direction: row;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
 }
 
+/* >>> CHANGED: dashed drop-zone look; the tile is square instead of 250px tall */
 .products-container .media-frame .upload-img-box {
   position: relative;
-  width: 19%;
-  height: 100%;
+  width: 100%;
+  aspect-ratio: 1 / 1;
   display: flex;
   justify-content: center;
   align-items: center;
-  border-radius: 10px;
+  box-sizing: border-box;
+  overflow: hidden;
+  border: 2px dashed #b9cde0;
+  border-radius: 14px;
+  background: var(--field);
   cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
 }
 
+/* >>> NEW: hover and keyboard focus on a tile */
+.products-container .media-frame .upload-img-box:hover {
+  border-color: var(--honey);
+  background: #fffaf0;
+}
+
+.products-container .media-frame .upload-img-box:focus-within {
+  border-color: var(--ink);
+}
+
+/* >>> CHANGED: 8px padding so the picture doesn't touch the dashed border */
 .products-container .upload-img-box img {
   position: relative;
+  box-sizing: border-box;
   width: 100%;
   height: 100%;
+  padding: 8px;
   display: block;
   object-fit: contain;
   border-radius: 10px;
 }
 
 /* The real file input sits invisibly over the whole box */
-.products-container #file {
+/* >>> CHANGED: also matches by type, because your HTML repeats id="file" four times
+   >>> (IDs should be unique). This works whether or not you rename the IDs. */
+.products-container #file,
+.products-container .upload-img-box input[type="file"] {
   position: absolute;
   top: 0;
   left: 0;
   width: 100%;
   height: 100%;
+  margin: 0;
   opacity: 0;
   border: none;
   border-radius: 10px;
@@ -241,12 +329,22 @@
 }
 
 /* ---------- Buttons ---------- */
+/* >>> CHANGED: more space above, plus a thin divider line and padding to set the
+   >>> buttons apart from the fields */
 .products-container .operation-buttons {
-  margin-top: 20px;
+  margin-top: 28px;
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
   display: flex;
   flex-direction: row;
   justify-content: space-between;
   align-items: center;
+}
+
+/* >>> NEW: roomier pill buttons in the form */
+.products-container .operation-buttons .btn {
+  padding: 11px 30px;
+  font-weight: 600;
 }
 
 /* Assumes Bootstrap's btn-primary / btn-danger classes */
@@ -275,6 +373,31 @@
   background-color: #b3403a;
   border-color: #b3403a;
   color: #fff;
+}
+
+/* >>> NEW: small screens: tighter card padding, two image tiles per row */
+@media (max-width: 640px) {
+  .products-container .dish-container {
+    padding: 24px 18px 22px;
+    border-radius: 14px;
+  }
+
+  .products-container .media-frame {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* >>> NEW: no transitions for people who ask for reduced motion */
+@media (prefers-reduced-motion: reduce) {
+
+  .products-container .long-input input,
+  .products-container .long-input textarea,
+  .products-container .long-input select,
+  .products-container .half-input input,
+  .products-container .half-input select,
+  .products-container .media-frame .upload-img-box {
+    transition: none;
+  }
 }
 
 /* ---------- Tables and small selects ---------- */

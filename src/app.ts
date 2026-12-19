@@ -25,7 +25,7 @@ app.use(express.json()); // Rest API
 app.use(
     cors({
         credentials: true,
-        origin: true,
+        origin: ["http://localhost:3000", "http://172.30.1.85:3000"],
     })
 );
 app.use(cookieParser());
